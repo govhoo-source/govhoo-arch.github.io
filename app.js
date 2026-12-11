@@ -13,11 +13,11 @@ const I18N = {
     navServices: "服务清单", navAbout: "关于我们", navFees: "收费模式", navContact: "联系我们",
     heroEyebrow: "跨境家事 · 中国法律服务清单",
     heroTitle1: "跨境婚姻家事", heroTitle2: "与财富传承法律服务",
-    heroSub: "从跨境离婚、涉港婚姻财产、子女抚养，到跨境继承、遗嘱与家族财富传承——康雪崧律师团队依托功承瀛泰全国网络与深港联动，为中境外家庭提供全链条、中英双语的在地法律支持。",
+    heroSub: "从跨境离婚、涉港婚姻财产、子女抚养，到跨境继承、遗嘱与家族财富传承——康雪崧律师团队依托功承瀛泰全国网络与深港联动，为中境外家庭提供全链条、中英粤三语的在地法律支持。",
     heroEn: "Kang Xuesong Team · Wintell & Co (Shenzhen) — trusted counsel for cross-border family matters.",
     btnCatalogue: "浏览服务清单",
     heroCardTag: "为什么选择我们",
-    why1: "中英双语服务，跨境沟通零障碍",
+    why1: "中英粤三语服务，跨境沟通零障碍",
     why2: "深圳本部毗邻香港，深港两地联动",
     why3: "婚姻家事与财富传承全链条服务",
     why4: "联合税务、公证与信托专业机构协同",
@@ -25,7 +25,7 @@ const I18N = {
     why6: "功承瀛泰全国 18 家办公室协同支持",
     tr1s: "", tr1: "年起执业",
     tr2s: "项", tr2: "服务细项 · 签约前书面报价",
-    tr3n: "2", tr3: "工作语言（中文 / 英文）",
+    tr3n: "3", tr3: "工作语言（中文 / 英文 / 粤语）",
     tr4: "深圳本部 · 联动香港",
     cataEyebrow: "服务目录", cataTitle: "八大板块 · 覆盖家事全流程", cataSub: "每一项服务均可在签约前获得书面报价；涉港涉外文件可提供中英文版本。点击上方板块快速跳转。",
     abEyebrow: "关于我们", abTitle: "关于我们",
@@ -34,7 +34,7 @@ const I18N = {
     abFirmP2: "律所长期深耕海事海商、跨境商事争议解决与国际仲裁、金融保险、知识产权及公司商事领域，代理案例多次入选《最高人民法院公报》及最高人民法院涉“一带一路”建设典型案例，连续多年获钱伯斯（Chambers）、The Legal 500、《亚洲法律杂志》（ALB）、《商法》（CBLJ）等国际权威评级推荐，并获评“全国优秀律师事务所”。",
     abFirmP3: "上海功承瀛泰（深圳）律师事务所于 2023 年设立，地处粤港澳大湾区核心城市深圳，毗邻香港，深港两地联动，可为跨境家事客户提供近距离、高响应的在地法律支持。",
     abTeamH: "团队特色",
-    tFeat1: "中英双语服务，跨境沟通零障碍",
+    tFeat1: "中英粤三语服务，跨境沟通零障碍",
     tFeat2: "深圳本部毗邻香港，深港两地联动",
     tFeat3: "婚姻家事与财富传承全链条服务",
     tFeat4: "联合税务、公证与信托专业机构协同",
@@ -42,7 +42,7 @@ const I18N = {
     kName: "康雪崧 律师", kRole: "功承瀛泰（深圳）律师事务所合伙人 · 团队负责人",
     kEdu1: "中山大学", kEdu1b: "法学本科",
     kEdu2: "香港大学", kEdu2b: "金融与投资管理研究生",
-    kBio1: "康雪崧律师，2014 年起执业，中山大学法学本科、香港大学金融与投资管理研究生，具有中国内地与香港跨境法律服务的复合背景，深耕婚姻家事与财富传承及涉港涉外法律业务，长期为境内外家庭及个人客户提供中英文双语法律服务。",
+    kBio1: "康雪崧律师，2014 年起执业，中山大学法学本科、香港大学金融与投资管理研究生，具有中国内地与香港跨境法律服务的复合背景，深耕婚姻家事与财富传承及涉港涉外法律业务，长期为境内外家庭及个人客户提供中、英、粤三语法律服务。",
     kBio2: "其服务产品曾获深圳市律师协会创新大赛二等奖（2023）与三等奖（2026）。婚姻家事与财富传承法律服务由其团队牵头，并联合全所公司商事、金融保险等专业团队协同交付。",
     kBadge1: "Chambers / Legal 500 推荐律所", kBadge2: "执业证号 14403201411015550",
     feeEyebrow: "收费模式", feeTitle: "服务收费模式",
@@ -62,13 +62,14 @@ const I18N = {
     faqA4: "抚养费金额、支付方式与探望安排（含跨境探望的时间、地点、方式与费用承担）都可以在协议中明确；诉讼中法院也会按子女利益最大化原则处理。一方移居境外时，建议提前约定协助义务与违约救济，并在需要时通过两地司法协助程序主张权利。",
     faqQ5: "你们的收费方式是怎样的？",
     faqA5: "三种模式：标准化产品（协议起草、文件审查、公证认证代办等）采用固定收费，委托前提供书面报价；诉讼与跨境争议案件按程序阶段或实际投入计费；另有年度家事顾问套餐。所有报价均为含税价；差旅、公证认证、翻译及其他第三方费用实报实销。",
-    ctaTitle: "为您的家庭与传承保驾护航", ctaSub: "告诉我们您的情况与诉求（所有咨询严格保密），我们将在 1 个工作日内回复。欢迎通过 WhatsApp 或邮件直接联系康雪崧律师团队。",
+    ctaTitle: "为您的家庭与传承保驾护航", ctaSub: "告诉我们您的情况与诉求（所有咨询严格保密），我们将在 1 个工作日内回复。欢迎通过微信、WhatsApp 或邮件直接联系康雪崧律师团队。",
     btnEmail: "发送邮件",
     footBrand: "康雪崧律师团队<b> · 功承瀛泰</b>",
     footDesc: "上海功承瀛泰（深圳）律师事务所。为境内外家庭提供跨境婚姻家事与财富传承全流程法律服务。本网站所有内容仅供一般信息参考，不构成法律意见。",
     footNav: "网站导航", footContact: "联系方式",
     footCopy: "康雪崧律师团队 · 上海功承瀛泰（深圳）律师事务所",
-    footDisclaimer: "本网站及其内容仅供服务介绍之用，不构成法律意见；具体权利义务以双方签署的委托合同为准。"
+    footDisclaimer: "本网站及其内容仅供服务介绍之用，不构成法律意见；具体权利义务以双方签署的委托合同为准。",
+    wechatTitle: "扫码添加微信 · 联系康雪崧律师", wechatNote: "添加时请备注「家事」，以便更快为您提供协助", wechatFoot: "微信：扫码添加（见上方二维码，请备注「家事」）",
   },
   tw: {
     pageTitle: "跨境婚姻家事與財富傳承 | 康雪崧律師團隊 · 功承瀛泰深圳",
@@ -77,11 +78,11 @@ const I18N = {
     navServices: "服務清單", navAbout: "關於我們", navFees: "收費模式", navContact: "聯絡我們",
     heroEyebrow: "跨境家事 · 中國法律服務清單",
     heroTitle1: "跨境婚姻家事", heroTitle2: "與財富傳承法律服務",
-    heroSub: "從跨境離婚、涉港婚姻財產、子女撫養，到跨境繼承、遺囑與家族財富傳承——康雪崧律師團隊依託功承瀛泰全國網絡與深港聯動，為中境外家庭提供全鏈條、中英雙語的在地法律支援。",
+    heroSub: "從跨境離婚、涉港婚姻財產、子女撫養，到跨境繼承、遺囑與家族財富傳承——康雪崧律師團隊依託功承瀛泰全國網絡與深港聯動，為中境外家庭提供全鏈條、中英粵三語的在地法律支援。",
     heroEn: "Kang Xuesong Team · Wintell & Co (Shenzhen) — trusted counsel for cross-border family matters.",
     btnCatalogue: "瀏覽服務清單",
     heroCardTag: "為什麼選擇我們",
-    why1: "中英雙語服務，跨境溝通零障礙",
+    why1: "中英粵三語服務，跨境溝通零障礙",
     why2: "深圳本部毗鄰香港，深港兩地聯動",
     why3: "婚姻家事與財富傳承全鏈條服務",
     why4: "聯合稅務、公證與信託專業機構協同",
@@ -89,7 +90,7 @@ const I18N = {
     why6: "功承瀛泰全國 18 家辦公室協同支援",
     tr1s: "", tr1: "年起執業",
     tr2s: "項", tr2: "服務細項 · 簽約前書面報價",
-    tr3n: "2", tr3: "工作語言（中文 / 英文）",
+    tr3n: "3", tr3: "工作語言（中文 / 英文 / 粵語）",
     tr4: "深圳本部 · 聯動香港",
     cataEyebrow: "服務目錄", cataTitle: "八大板塊 · 覆蓋家事全流程", cataSub: "每一項服務均可在簽約前獲得書面報價；涉港涉外文件可提供中英文版本。點擊上方板塊快速跳轉。",
     abEyebrow: "關於我們", abTitle: "關於我們",
@@ -98,7 +99,7 @@ const I18N = {
     abFirmP2: "律所長期深耕海事海商、跨境商事爭議解決與國際仲裁、金融保險、知識產權及公司商事領域，代理案例多次入選《最高人民法院公報》及最高人民法院涉「一帶一路」建設典型案例，連續多年獲錢伯斯（Chambers）、The Legal 500、《亞洲法律雜誌》（ALB）、《商法》（CBLJ）等國際權威評級推薦，並獲評「全國優秀律師事務所」。",
     abFirmP3: "上海功承瀛泰（深圳）律師事務所於 2023 年設立，地處粵港澳大灣區核心城市深圳，毗鄰香港，深港兩地聯動，可為跨境家事客戶提供近距離、高響應的在地法律支援。",
     abTeamH: "團隊特色",
-    tFeat1: "中英雙語服務，跨境溝通零障礙",
+    tFeat1: "中英粵三語服務，跨境溝通零障礙",
     tFeat2: "深圳本部毗鄰香港，深港兩地聯動",
     tFeat3: "婚姻家事與財富傳承全鏈條服務",
     tFeat4: "聯合稅務、公證與信託專業機構協同",
@@ -106,7 +107,7 @@ const I18N = {
     kName: "康雪崧 律師", kRole: "功承瀛泰（深圳）律師事務所合夥人 · 團隊負責人",
     kEdu1: "中山大學", kEdu1b: "法學本科",
     kEdu2: "香港大學", kEdu2b: "金融與投資管理研究生",
-    kBio1: "康雪崧律師，2014 年起執業，中山大學法學本科、香港大學金融與投資管理研究生，具有中國內地與香港跨境法律服務的複合背景，深耕婚姻家事與財富傳承及涉港涉外法律業務，長期為境內外家庭及個人客戶提供中英雙語法律服務。",
+    kBio1: "康雪崧律師，2014 年起執業，中山大學法學本科、香港大學金融與投資管理研究生，具有中國內地與香港跨境法律服務的複合背景，深耕婚姻家事與財富傳承及涉港涉外法律業務，長期為境內外家庭及個人客戶提供中、英、粵三語法律服務。",
     kBio2: "其服務產品曾獲深圳市律師協會創新大賽二等獎（2023）與三等獎（2026）。婚姻家事與財富傳承法律服務由其團隊牽頭，並聯合全所公司商事、金融保險等專業團隊協同交付。",
     kBadge1: "Chambers / Legal 500 推薦律所", kBadge2: "執業證號 14403201411015550",
     feeEyebrow: "收費模式", feeTitle: "服務收費模式",
@@ -126,13 +127,14 @@ const I18N = {
     faqA4: "撫養費金額、支付方式與探視安排（含跨境探視的時間、地點、方式與費用承擔）都可以在協議中明確；訴訟中法院也會按子女利益最大化原則處理。一方移居境外時，建議提前約定協助義務與違約救濟，並在需要時透過兩地司法協助程序主張權利。",
     faqQ5: "你們的收費方式是怎樣的？",
     faqA5: "三種模式：標準化產品（協議起草、文件審查、公證認證代辦等）採用固定收費，委託前提供書面報價；訴訟與跨境爭議案件按程序階段或實際投入計費；另有年度家事顧問套餐。所有報價均為含稅價；差旅、公證認證、翻譯及其他第三方費用實報實銷。",
-    ctaTitle: "為您的家庭與傳承保駕護航", ctaSub: "告訴我們您的情況與訴求（所有諮詢嚴格保密），我們將在 1 個工作日內回覆。歡迎透過 WhatsApp 或電郵直接聯絡康雪崧律師團隊。",
+    ctaTitle: "為您的家庭與傳承保駕護航", ctaSub: "告訴我們您的情況與訴求（所有諮詢嚴格保密），我們將在 1 個工作日內回覆。歡迎透過微信、WhatsApp 或電郵直接聯絡康雪崧律師團隊。",
     btnEmail: "發送電郵",
     footBrand: "康雪崧律師團隊<b> · 功承瀛泰</b>",
     footDesc: "上海功承瀛泰（深圳）律師事務所。為境內外家庭提供跨境婚姻家事與財富傳承全流程法律服務。本網站所有內容僅供一般資訊參考，不構成法律意見。",
     footNav: "網站導航", footContact: "聯絡方式",
     footCopy: "康雪崧律師團隊 · 上海功承瀛泰（深圳）律師事務所",
-    footDisclaimer: "本網站及其內容僅供服務介紹之用，不構成法律意見；具體權利義務以雙方簽署的委託合同為準。"
+    footDisclaimer: "本網站及其內容僅供服務介紹之用，不構成法律意見；具體權利義務以雙方簽署的委託合同為準。",
+    wechatTitle: "掃碼添加微信 · 聯繫康雪崧律師", wechatNote: "添加時請備註「家事」，以便更快為您提供協助", wechatFoot: "微信：掃碼添加（見上方二維碼，請備註「家事」）",
   },
   en: {
     pageTitle: "Cross-Border Family Law & Wealth Succession | Kang Xuesong Team · Wintell & Co Shenzhen",
@@ -141,11 +143,11 @@ const I18N = {
     navServices: "Services", navAbout: "About Us", navFees: "Fee Models", navContact: "Contact",
     heroEyebrow: "Cross-Border Family Law · Service Catalogue",
     heroTitle1: "Cross-Border Family Law", heroTitle2: "& Wealth Succession Services",
-    heroSub: "From cross-border divorce and Hong Kong-related marital property to child custody, cross-border succession, wills and family wealth succession — the Kang Xuesong Team, backed by Wintell & Co's national network and a Shenzhen–Hong Kong link, provides full-chain bilingual legal support for families on both sides of the border.",
+    heroSub: "From cross-border divorce and Hong Kong-related marital property to child custody, cross-border succession, wills and family wealth succession — the Kang Xuesong Team, backed by Wintell & Co's national network and a Shenzhen–Hong Kong link, provides full-chain legal support in Chinese, English and Cantonese for families on both sides of the border.",
     heroEn: "康雪崧律师团队 · 上海功承瀛泰（深圳）律师事务所",
     btnCatalogue: "Browse Services",
     heroCardTag: "Why us",
-    why1: "Bilingual counsel (Chinese & English)",
+    why1: "Counsel in Chinese, English & Cantonese",
     why2: "Shenzhen HQ next to Hong Kong — two-city coordination",
     why3: "Full-chain family law & wealth succession services",
     why4: "Coordinated with tax, notarial and trust professionals",
@@ -153,7 +155,7 @@ const I18N = {
     why6: "Support from 18 Wintell & Co offices nationwide",
     tr1s: "", tr1: "Admitted to practise since",
     tr2s: "", tr2: "Service items · written quote before engagement",
-    tr3n: "2", tr3: "Working languages (CN / EN)",
+    tr3n: "3", tr3: "Working languages (CN / EN / Cantonese)",
     tr4: "Shenzhen HQ · Hong Kong link",
     cataEyebrow: "Service Catalogue", cataTitle: "Eight Sections Covering the Full Family Journey", cataSub: "Written quotes are available before engagement for every service; HK-related and foreign-related documents can be provided in both Chinese and English. Use the chips above to jump to a section.",
     abEyebrow: "About Us", abTitle: "About Us",
@@ -162,7 +164,7 @@ const I18N = {
     abFirmP2: "The firm is well known for maritime law, cross-border commercial dispute resolution and international arbitration, finance and insurance, IP and corporate & commercial work. Its cases have been published in the Gazette of the Supreme People's Court and listed among the SPC's typical cases concerning the Belt & Road Initiative. It is consistently recommended by Chambers and Partners, The Legal 500, ALB and China Business Law Journal, and has been honoured as a 'National Excellent Law Firm'.",
     abFirmP3: "Wintell & Co (Shenzhen Office), established in 2023 in the Greater Bay Area next to Hong Kong, coordinates closely across Shenzhen and Hong Kong, offering cross-border family clients close-to-the-ground and responsive legal support.",
     abTeamH: "Team highlights",
-    tFeat1: "Bilingual (CN/EN) service — seamless cross-border communication",
+    tFeat1: "CN / EN / Cantonese service — seamless cross-border communication",
     tFeat2: "Shenzhen HQ next to Hong Kong — two-city coordination",
     tFeat3: "Full-chain family law & wealth succession services",
     tFeat4: "Coordinated with tax, notarial and trust professionals",
@@ -170,7 +172,7 @@ const I18N = {
     kName: "Kang Xuesong", kRole: "Partner, Wintell & Co (Shenzhen Office) · Team Lead",
     kEdu1: "Sun Yat-sen University", kEdu1b: "LL.B., Law",
     kEdu2: "The University of Hong Kong", kEdu2b: "Postgraduate, Finance & Investment Management",
-    kBio1: "Admitted to practise in 2014, Kang Xuesong holds an LL.B. from Sun Yat-sen University and a postgraduate degree in Finance & Investment Management from the University of Hong Kong. With a blended China-mainland/Hong Kong cross-border background, she focuses on marriage and family matters, wealth succession and Hong Kong-related cross-border work, serving families and individuals bilingually.",
+    kBio1: "Admitted to practise in 2014, Kang Xuesong holds an LL.B. from Sun Yat-sen University and a postgraduate degree in Finance & Investment Management from the University of Hong Kong. With a blended China-mainland/Hong Kong cross-border background, she focuses on marriage and family matters, wealth succession and Hong Kong-related cross-border work, serving families and individuals in Chinese, English and Cantonese.",
     kBio2: "Her service products won 2nd prize (2023) and 3rd prize (2026) in the Shenzhen Lawyers Association Innovation Competition. Family law and succession services under this catalogue are led by her team and delivered in collaboration with the firm's corporate, finance and insurance teams.",
     kBadge1: "Chambers / Legal 500 recommended firm", kBadge2: "PRC Licence No. 14403201411015550",
     feeEyebrow: "Fee Models", feeTitle: "Fee Models",
@@ -190,13 +192,14 @@ const I18N = {
     faqA4: "The amount of child support, payment method and visitation arrangements (including the time, place, manner and costs of cross-border visitation) can all be fixed in an agreement; in litigation the courts apply the best-interests-of-the-child principle. When one parent moves overseas, we recommend agreeing in advance on duties to cooperate and remedies for breach, and enforcing rights through the two places' judicial-assistance procedures where necessary.",
     faqQ5: "How do your fees work?",
     faqA5: "Three models: fixed fees for standardised products (agreement drafting, document review, notarisation and apostille services), always with a written quote before engagement; litigation and cross-border disputes billed per procedural stage or on actual time; and an annual family-law retainer package. All quotes are inclusive of tax; travel, notarisation/apostille, translation and other third-party costs are reimbursed at cost.",
-    ctaTitle: "Protect Your Family and Your Legacy", ctaSub: "Tell us about your situation and objectives (all consultations are strictly confidential) — we reply within one business day. Contact the Kang Xuesong Team via WhatsApp or email.",
+    ctaTitle: "Protect Your Family and Your Legacy", ctaSub: "Tell us about your situation and objectives (all consultations are strictly confidential) — we reply within one business day. Contact the Kang Xuesong Team via WeChat, WhatsApp or email.",
     btnEmail: "Email Us",
     footBrand: "Kang Xuesong Team<b> · Wintell &amp; Co</b>",
     footDesc: "Wintell & Co (Shenzhen Office). Full-process legal services in cross-border family law and wealth succession for families in and outside China. Content on this website is for general information only and does not constitute legal advice.",
     footNav: "Sitemap", footContact: "Contact",
     footCopy: "Kang Xuesong Team · Wintell & Co (Shenzhen Office)",
-    footDisclaimer: "This website and its content are for service introduction only and do not constitute legal advice; rights and obligations are governed by the engagement agreement signed by the parties."
+    footDisclaimer: "This website and its content are for service introduction only and do not constitute legal advice; rights and obligations are governed by the engagement agreement signed by the parties.",
+    wechatTitle: "Scan to add WeChat · Contact Kang Xuesong", wechatNote: "Please mention 'Family Law' when adding, so we can assist you faster", wechatFoot: "WeChat: scan the QR code above (please mention 'Family Law')",
   }
 };
 
@@ -385,7 +388,7 @@ const COL_HEAD = {
 /* =========================================================
    渲染逻辑
    ========================================================= */
-let currentLang = "zh";
+let currentLang = "tw";
 
 function pick(obj, lang){
   if(obj && obj[lang]) return obj[lang];
@@ -452,8 +455,8 @@ function renderCatalogue(lang){
 /* ---------- init ---------- */
 (function(){
   const sel = document.getElementById("languageSelect");
-  /* 默认语言：每次打开一律简体中文（不跟随浏览器语言，也不记忆访客上次的选择） */
-  currentLang = "zh";
+  /* 默认语言：每次打开一律繁体中文（不跟随浏览器语言，也不记忆访客上次的选择） */
+  currentLang = "tw";
   sel.value = currentLang;
   applyI18n(currentLang);
   sel.addEventListener("change", () => {
