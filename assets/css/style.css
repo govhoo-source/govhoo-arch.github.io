@@ -1,7 +1,9 @@
 /* ============================================================
    familybondlaw.com 站点全局样式
    依据《网站设计开发手册 V1.0》第 2 章
-   色彩/字体/变量严格取自表 1、表 2、2.8 节，不额外增加色值
+   色彩/字体/变量严格取自表 1、表 2、2.8 节
+   例外：首页首屏 CTA 两个强调色（--btn-cta-green / --btn-cta-khaki），
+   系用户 2026-12-13 指定，仅用于首页首屏按钮，详见 GEO_changes.md
    ============================================================ */
 
 /* 2.8 全局样式变量 */
@@ -14,6 +16,10 @@
   --text-muted:  #68707A;  /* 辅助文字 */
   --border-line: #DED7C8;  /* 分割线 */
   --accent:      #8A6A3F;  /* 点缀色 金棕 */
+
+  /* 首页首屏 CTA 强调色（用户指定，仅此一对按钮使用） */
+  --btn-green:   #65D072;  /* WhatsApp 绿 */
+  --btn-khaki:   #C0A665;  /* 棕黄/卡其 */
 
   --max-content-width: 780px;
   --border-radius: 6px;
@@ -40,8 +46,8 @@ body {
   background: var(--paper);           /* 全站纸张底色，非纯白 */
   color: var(--text-body);
   font-family: var(--font-sans);
-  font-size: 16px;                     /* 正文 16px，移动端 15px */
-  line-height: 1.75;
+  font-size: 17px;                     /* 正文基础 17px；文章正文 18px */
+  line-height: 1.8;
 }
 
 img {
@@ -71,23 +77,23 @@ a:hover { text-decoration: underline; }
 
 /* ---------- 标题 ---------- */
 h1, h2, h3 { font-family: var(--font-serif); color: var(--ink-blue); margin: 0 0 16px; }
-h1 { font-size: 36px; line-height: 1.3; }   /* 页面主标题 32-40px，每页仅一处 */
-h2 { font-size: 26px; line-height: 1.35; }  /* 区块标题 24-28px */
-h3 { font-family: var(--font-sans); font-size: 18px; line-height: 1.5; } /* 卡片标题 18px */
-p  { margin: 0 0 16px; }
+h1 { font-size: 32px; line-height: 1.35; }   /* 页面主标题 32-40px，每页仅一处 */
+h2 { font-size: 24px; line-height: 1.4; }  /* 区块标题 24-28px */
+h3 { font-family: var(--font-sans); font-size: 19px; line-height: 1.5; } /* 卡片标题 18px */
+p  { margin: 0 0 18px; }
 
 /* 英文/数字点缀使用 Cormorant Garamond */
 .en { font-family: var(--font-en); }
 
 /* ---------- 区块间距：不小于 64px ---------- */
-.section { padding: 64px 0; }
+.section { padding: 52px 0; }
 .section + .section { border-top: 1px solid var(--border-line); }
 
 .section-title {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 .section-title .num {
   font-family: var(--font-en);
@@ -96,8 +102,8 @@ p  { margin: 0 0 16px; }
   line-height: 1;
 }
 
-.lead { font-size: 18px; color: var(--text-body); }
-.muted { color: var(--text-muted); font-size: 14px; } /* 辅助说明 14px */
+.lead { font-size: 19px; color: var(--text-body); }
+.muted { color: var(--text-muted); font-size: 15px; } /* 辅助说明 14px */
 
 /* ============================================================
    4.1 顶部导航：高 64px，纸张底色，底部 1px 分割线，不滚动变色
@@ -149,7 +155,7 @@ p  { margin: 0 0 16px; }
   padding: 0;
 }
 .nav-menu a {
-  font-size: 15px;                     /* 导航 15-16px */
+  font-size: 16px;                     /* 导航 16px */
   color: var(--text-body);
   padding: 6px 0;
   white-space: nowrap;
@@ -204,6 +210,19 @@ p  { margin: 0 0 16px; }
   border: 1px solid var(--ink-blue);   /* 次要按钮 透明底墨蓝字1px墨蓝边框 */
 }
 .btn-secondary:hover { color: var(--ink-blue); }
+/* 首页首屏 CTA：绿底白字（预约咨询）/ 卡其底深字（查看领域），仅此一对使用 */
+.btn-primary.btn-cta-green {
+  background: var(--btn-green);
+  color: #FFFFFF;
+  border-color: var(--btn-green);
+}
+.btn-primary.btn-cta-green:hover { filter: brightness(.93); color: #FFFFFF; }
+.btn-secondary.btn-cta-khaki {
+  background: var(--btn-khaki);
+  color: var(--ink-blue);
+  border-color: var(--btn-khaki);
+}
+.btn-secondary.btn-cta-khaki:hover { filter: brightness(.93); color: var(--ink-blue); }
 .btn-group { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
 
 /* ============================================================
@@ -214,7 +233,7 @@ p  { margin: 0 0 16px; }
   background: var(--paper-light);
   border: 1px solid var(--border-line);
   border-radius: var(--border-radius);
-  padding: 22px;
+  padding: 20px;
   transition: transform .15s ease, border-color .15s ease;
 }
 .card:hover {
@@ -222,13 +241,15 @@ p  { margin: 0 0 16px; }
   border-color: var(--accent);
 }
 .card h3 { margin-bottom: 8px; }
-.card p { margin: 0; color: var(--text-muted); font-size: 15px; }
+.card p { margin: 0; color: var(--text-muted); font-size: 16px; }
 .card-link { display: block; color: inherit; }
 .card-link:hover { text-decoration: none; }
 
-.grid { display: grid; gap: 20px; }
+.grid { display: grid; gap: 18px; }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
+/* 联系页：桌面右栏（表单）略宽；窄屏必须单栏，禁止行内样式覆盖媒体查询 */
+.contact-grid { grid-template-columns: 1fr 1.2fr; align-items: start; }
 
 .card-index {
   font-family: var(--font-en);
@@ -342,7 +363,7 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
    ============================================================ */
 .hero {
   background: var(--paper);
-  padding: 88px 0 80px;
+  padding: 68px 0 56px;
 }
 .hero h1 { max-width: 720px; }
 .hero .subtitle { font-size: 20px; color: var(--text-muted); margin: 16px 0 8px; }
@@ -452,14 +473,14 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   border-left: 1px solid var(--border-line);
   padding-left: 18px;
 }
-.article-toc h3 { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+.article-toc h3 { font-size: 15px; color: var(--text-muted); margin-bottom: 12px; }
 .article-toc ul { list-style: none; padding: 0; margin: 0; }
 .article-toc li { margin-bottom: 8px; }
-.article-toc a { font-size: 14px; color: var(--text-muted); }
+.article-toc a { font-size: 15px; color: var(--text-muted); }
 .article-toc a:hover { color: var(--ink-blue); }
 
-.article-meta { color: var(--text-muted); font-size: 14px; margin-bottom: 32px; }
-.article-body h2 { margin-top: 40px; font-size: 24px; }
+.article-meta { color: var(--text-muted); font-size: 15px; margin-bottom: 32px; }
+.article-body h2 { margin-top: 44px; font-size: 23px; }
 .article-body section { scroll-margin-top: 90px; }
 
 .disclaimer {
@@ -469,7 +490,7 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   padding: 16px 20px;
   margin: 32px 0;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 /* 咨询引导卡片 */
@@ -493,10 +514,17 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   border-color: var(--paper-light);
 }
 .cta-card .btn-primary:hover { color: var(--ink-blue); }
+/* 深蓝咨询卡内的"预约初步咨询"保留绿底白字，需压过上面的浅底覆盖 */
+.cta-card .btn-primary.btn-cta-green {
+  background: var(--btn-green);
+  color: #FFFFFF;
+  border-color: var(--btn-green);
+}
+.cta-card .btn-primary.btn-cta-green:hover { color: #FFFFFF; filter: brightness(.93); }
 
 /* 面包屑 */
 .breadcrumb {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text-muted);
   padding: 20px 0 0;
 }
@@ -505,7 +533,7 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
 .breadcrumb span { margin: 0 6px; }
 
 /* 页首标题横幅 */
-.page-head { padding: 48px 0 24px; }
+.page-head { padding: 40px 0 20px; }
 .page-head .lead { margin-top: 12px; }
 
 /* ============================================================
@@ -615,6 +643,7 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   .nav-menu a.active { border-bottom: none; }
 
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 28px; }
   .timeline { grid-template-columns: 1fr; gap: 24px; }
 
   .article-layout { grid-template-columns: 1fr; gap: 0; padding: 32px 20px; }
@@ -669,8 +698,8 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
     color: var(--ink-blue);
   }
 
-  .hero { padding: 56px 0 48px; }
-  .section { padding: 48px 0; }
+  .hero { padding: 44px 0 36px; }
+  .section { padding: 40px 0; }
   .cta-card { padding: 24px; }
 }
 
@@ -987,7 +1016,7 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
 /* ---------- 文章页：副标题 / 导语 / 图表 ---------- */
 .article-subtitle {
   margin: -6px 0 4px;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--text-muted);
   letter-spacing: 0.02em;
 }
@@ -996,8 +1025,8 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   padding: 18px 22px;
   background: var(--paper-light);
   border-radius: var(--border-radius);
-  font-size: 15px;
-  line-height: 1.9;
+  font-size: 17px;
+  line-height: 1.85;
   color: var(--text-body);
 }
 .article-lead p { margin-bottom: 10px; }
@@ -1011,16 +1040,24 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
 }
 .article-body figcaption {
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.7;
   color: var(--text-muted);
   text-align: center;
 }
-.article-body table { font-size: 14px; }
+.article-body table { font-size: 16px; }
 .article-body h3 {
-  font-size: 17px;
-  margin: 26px 0 10px;
+  font-size: 19px;
+  margin: 30px 0 12px;
 }
+
+/* 文章正文：按主流阅读类网页统一字号阶梯与留白（正文 18px / 行高 1.85 / 段距 1.05em） */
+.article-body { font-size: 18px; line-height: 1.85; }
+.article-body p { margin-bottom: 1.05em; }
+.article-body ul, .article-body ol { margin-bottom: 22px; }
+.article-body li { margin-bottom: 8px; }
+.article-body table th, .article-body table td { padding: 10px 12px; }
+.article-body strong { font-weight: 600; }
 
 /* 文章表格：首列短标签不折行，行间加细分隔线便于对照 */
 .article-body table td.rowlabel,
@@ -1037,7 +1074,7 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
 }
 .qa-list a:hover { color: var(--accent); }
 .qa-no {
-  flex: 0 0 auto; font-size: 13px; color: var(--text-muted);
+  flex: 0 0 auto; font-size: 14px; color: var(--text-muted);
   font-variant-numeric: tabular-nums; letter-spacing: .06em;
 }
 @media (max-width: 768px) {
@@ -1062,3 +1099,31 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
 .article-body ul.qa-same li { margin-bottom: 10px; padding-left: 0; }
 .article-body ul.qa-same strong { font-weight: 600; }
 @media (max-width: 768px) { .qa-fulltext { padding: 16px 18px; } }
+
+/* 文章正文移动端：17px 正文、28px 主标题，表格收紧 */
+@media (max-width: 768px) {
+  .article-body { font-size: 17px; line-height: 1.8; }
+  .article-body h1 { font-size: 28px; }
+  .article-body h2 { font-size: 21px; }
+  .article-body table { font-size: 15px; }
+  .article-body table th, .article-body table td { padding: 8px 10px; }
+}
+
+/* 行动建议联系方式：三列横排铺满宽度，标签小、值大；无新增色值、无装饰线 */
+.contact-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 20px 0 8px;
+}
+.cf-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cf-label { font-size: 14px; color: var(--text-muted); }
+.cf-value { font-size: 17px; color: var(--text-body); font-weight: 600; overflow-wrap: anywhere; }
+.cf-value a { color: var(--text-body); }
+@media (max-width: 768px) {
+  .contact-facts { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* 团队页：工作流程步骤说明（复用 muted 色，无新增色值） */
+.timeline-step p { margin: 0; color: var(--text-muted); font-size: 15px; line-height: 1.7; }
+.team-advantages .card p { margin: 0; color: var(--text-muted); font-size: 16px; line-height: 1.75; }
