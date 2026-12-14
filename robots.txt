@@ -1,5 +1,27 @@
+# familybondlaw.com robots.txt｜家事财富传承网站
+# 目标：搜索引擎收录 + GEO AI 检索引用优先（获客价值 > 训练风险）
+# 说明：本站全站放行，欢迎一切检索与引用；训练行为的安全防护交给 Cloudflare 行为策略处理。
+Sitemap: https://www.familybondlaw.com/sitemap.xml
+# 百度搜索爬虫
+User-agent: Baiduspider
+Allow: /
+# 头条 / 字节爬虫（Bytespider：头条搜索 + 豆包检索）
+User-agent: Bytespider
+Allow: /
+# Google 搜索爬虫
+User-agent: Googlebot
+Allow: /
+# OpenAI 检索爬虫（ChatGPT 实时浏览、搜索引用）
+User-agent: ChatGPT-User
+Allow: /
+# OpenAI 训练爬虫（GPTBot；如果你不想被拿去训练模型，可以改成 Disallow: /）
+User-agent: GPTBot
+Allow: /
+# 其他通用 AI 检索爬虫（可选，适配 GEO）
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+# 通用规则：未匹配上面的爬虫，默认允许
 User-agent: *
 Allow: /
-Disallow:
-
-Sitemap: https://www.familybondlaw.com/sitemap.xml
