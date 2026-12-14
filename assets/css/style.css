@@ -521,6 +521,14 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   border-color: var(--btn-green);
 }
 .cta-card .btn-primary.btn-cta-green:hover { color: #FFFFFF; filter: brightness(.93); }
+/* 咨询卡内的承接说明（首次咨询口径），弱化层级不与正文抢注意力 */
+.cta-card p.cta-note {
+  color: #EDE6D8;
+  opacity: .82;
+  font-size: .88rem;
+  line-height: 1.6;
+  margin: 6px 0 16px;
+}
 
 /* 面包屑 */
 .breadcrumb {
