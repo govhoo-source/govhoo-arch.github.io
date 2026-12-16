@@ -224,6 +224,12 @@ p  { margin: 0 0 18px; }
 }
 .btn-secondary.btn-cta-khaki:hover { filter: brightness(.93); color: var(--ink-blue); }
 .btn-group { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+/* 页头快捷入口：缩小、加粗，手机端更紧凑并整齐换行 */
+.btn-entry { font-size: 14px; font-weight: 700; padding: 9px 16px; }
+@media (max-width: 768px) {
+  .page-head .btn-group { gap: 8px; margin-top: 16px; }
+  .page-head .btn-group .btn-entry { padding: 8px 13px; font-size: 13px; }
+}
 
 /* ============================================================
    卡片（2.5.1）：卡片底色，1px 分割线边框，圆角 6px，内边距 20-24px
