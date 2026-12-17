@@ -282,6 +282,73 @@ p  { margin: 0 0 18px; }
 }
 .quote p:last-child { margin-bottom: 0; }
 
+/* 信任状模块：浅底色块分层，不用横线竖线装饰 */
+.trust-block {
+  background: var(--paper-light);
+  border-radius: var(--border-radius);
+  padding: 22px 24px;
+  margin: 28px 0;
+}
+.trust-kicker {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.trust-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-blue);
+  margin: 0 0 8px;
+}
+.trust-desc {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-body);
+  margin: 0;
+}
+.trust-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.trust-facts span { white-space: nowrap; }
+.trust-cases { margin-top: 16px; }
+.trust-cases-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-blue);
+  margin: 0 0 8px;
+}
+.trust-cases ul { list-style: none; padding: 0; margin: 0; }
+.trust-cases li {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-body);
+  margin-bottom: 10px;
+}
+.trust-cases li strong { color: var(--ink-blue); }
+.trust-case-meta {
+  display: block;
+  font-size: 13px;
+  color: var(--accent);
+}
+.trust-more {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 14px 0 0;
+}
+.trust-more a { color: var(--ink-blue); text-decoration: underline; }
+@media (max-width: 640px) {
+  .trust-block { padding: 18px 16px; }
+  .trust-facts { gap: 6px 14px; }
+}
+
 /* 三线表：只保留顶线、表头下线与底线，表头不加底色 */
 table {
   width: 100%;
