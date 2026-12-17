@@ -164,6 +164,12 @@ p  { margin: 0 0 18px; }
 .nav-menu a:hover { color: var(--ink-blue); font-weight: 700; text-decoration: none; }
 .nav-menu a.active { border-bottom: 2px solid var(--ink-blue); }
 
+/* 八项导航：769-1180px 收窄间距与字号，避免横排挤占品牌区 */
+@media (min-width: 769px) and (max-width: 1180px) {
+  .nav-menu { gap: 13px; }
+  .nav-menu a { font-size: 14px; }
+}
+
 .nav-toggle {
   display: none;
   background: none;
