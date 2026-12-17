@@ -275,11 +275,10 @@ p  { margin: 0 0 18px; }
    引用块与表格（2.5.3）
    ============================================================ */
 .quote {
-  border-left: 4px solid var(--accent); /* 左侧 4px 金棕竖线 */
   background: var(--paper-light);
-  padding: 16px 20px;
+  padding: 18px 22px;
   margin: 24px 0;
-  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  border-radius: var(--border-radius);
 }
 .quote p:last-child { margin-bottom: 0; }
 
@@ -482,8 +481,9 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   position: sticky;
   top: 96px;
   align-self: start;
-  border-left: 1px solid var(--border-line);
-  padding-left: 18px;
+  background: var(--paper-light);
+  padding: 18px 20px;
+  border-radius: var(--border-radius);
 }
 .article-toc h3 { font-size: 15px; color: var(--text-muted); margin-bottom: 12px; }
 .article-toc ul { list-style: none; padding: 0; margin: 0; }
@@ -669,7 +669,7 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   .article-layout { grid-template-columns: 1fr; gap: 0; padding: 32px 20px; }
   .article-toc {
     position: static;
-    border-left: none;
+    background: transparent;
     padding: 0 0 16px;
     margin-top: 24px;
     order: 2; /* 移动端目录移到正文之后 */
