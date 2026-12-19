@@ -22,6 +22,13 @@
         toggle.setAttribute("aria-expanded", "false");
       });
     });
+    // 点击菜单与按钮以外的页面区域时收起（继续浏览当前页）
+    document.addEventListener("click", function (e) {
+      if (!menu.classList.contains("open")) return;
+      if (menu.contains(e.target) || toggle.contains(e.target)) return;
+      menu.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    });
   }
 
   /* ---- 折叠问答（2.5.4）：默认全部收起，整行可点击 ---- */
