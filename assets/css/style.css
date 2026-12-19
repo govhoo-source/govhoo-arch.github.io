@@ -778,16 +778,15 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
     justify-content: center;
     align-items: center;
     flex: 0 0 auto;
-    width: 52px;
+    width: 46px;
     height: auto;
     border: none;
-    border-left: 1px solid var(--border-line);
     border-radius: 0;
     background: var(--paper);
     margin: 0 -16px 0 0;
-    padding: 0 8px;
+    padding: 0 6px;
   }
-  .nav-toggle span { width: 20px; height: 2px; margin: 3px 0; }
+  .nav-toggle span { width: 17px; height: 2px; margin: 2px 0; background: var(--text-muted); }
 
   /* 汉堡展开的全部栏目下拉面板 */
   .nav-menu {
