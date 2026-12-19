@@ -190,6 +190,9 @@ p  { margin: 0 0 18px; }
   transition: transform .2s ease, opacity .2s ease;
 }
 
+/* 手机端横向栏目条（头条式）：桌面端隐藏 */
+.nav-strip { display: none; }
+
 /* ============================================================
    按钮（2.5.2）：仅两种
    ============================================================ */
@@ -717,11 +720,80 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   .brand-primary { font-size: 15px; }
   .brand-secondary { font-size: 10px; }
 
-  .nav-toggle { display: block; }
+  /* 手机端 header 改为两行：品牌行 + 横向滑动栏目条 */
+  .site-header { height: auto; }
+  .nav-wrap { height: 56px; padding: 0 16px; }
+  .nav-wrap nav { display: contents; }
+
+  .nav-strip {
+    display: flex;
+    align-items: stretch;
+    height: 46px;
+    border-top: 1px solid var(--border-line);
+    padding-left: 16px;
+    position: relative;
+  }
+  .nav-strip-track {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0 44px 0 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .nav-strip-track::-webkit-scrollbar { display: none; }
+  .nav-strip-track li { flex: 0 0 auto; display: flex; align-items: stretch; }
+  .nav-strip-track a {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    text-decoration: none;
+    padding: 0 1px;
+  }
+  .nav-strip-track a.strip-active {
+    color: var(--ink-blue);
+    font-weight: 700;
+    position: relative;
+  }
+  .nav-strip-track a.strip-active::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2px;
+    background: var(--ink-blue);
+  }
+
+  /* 汉堡固定在栏目条最右，遮住下方滑动内容 */
+  .nav-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 auto;
+    width: 52px;
+    height: auto;
+    border: none;
+    border-left: 1px solid var(--border-line);
+    border-radius: 0;
+    background: var(--paper);
+    margin: 0 -16px 0 0;
+    padding: 0 8px;
+  }
+  .nav-toggle span { width: 20px; height: 2px; margin: 3px 0; }
+
+  /* 汉堡展开的全部栏目下拉面板 */
   .nav-menu {
     display: none;
     position: absolute;
-    top: 64px;
+    top: 100%;
     left: 0;
     right: 0;
     background: var(--paper);
@@ -730,6 +802,7 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
     align-items: stretch;
     gap: 0;
     padding: 8px 20px 16px;
+    z-index: 101;
   }
   .nav-menu.open { display: flex; }
   .nav-menu li { border-bottom: 1px solid var(--border-line); }
