@@ -31,6 +31,29 @@
     });
   }
 
+  /* ---- 顶部栏目条：横滑 + 当前栏目自动滚入可见区 ---- */
+  // 栏目条本身已用 CSS overflow-x:auto 支持手指横滑；
+  // 这里补两点：①加载时把高亮栏目滚到可见位置（深层页也能看到自己在哪栏）；
+  // ②点某个栏目后平滑居中，滑动手感更自然。
+  var strip = document.querySelector(".nav-strip-track");
+  if (strip) {
+    var active = strip.querySelector(".strip-active");
+    if (active) {
+      // 用 rAF 等布局稳定后再滚，避免首次定位偏移
+      requestAnimationFrame(function () {
+        var target = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+        strip.scrollLeft = Math.max(0, target);
+      });
+    }
+    strip.addEventListener("click", function (e) {
+      var link = e.target.closest("a");
+      if (!link || !strip.contains(link)) return;
+      // 跳转前先把点中的栏目平滑居中，过渡更顺
+      var target = link.offsetLeft - (strip.clientWidth - link.offsetWidth) / 2;
+      strip.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+    });
+  }
+
   /* ---- 折叠问答（2.5.4）：默认全部收起，整行可点击 ---- */
   document.querySelectorAll(".faq-q").forEach(function (q) {
     q.addEventListener("click", function () {
