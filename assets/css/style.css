@@ -684,6 +684,11 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
 }
 .footer-legal a { color: #B9B2A4; margin-left: 14px; text-decoration: none; }
 .footer-legal a:hover { color: #FFFFFF; }
+@media (max-width: 768px) {
+  .footer-bottom { flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  .footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; }
+  .footer-legal a { margin-left: 0; }
+}
 
 /* ============================================================
    2.5.5 全站固定联系浮栏：电话 / 微信 / WhatsApp
@@ -759,7 +764,7 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
     gap: 24px;
     list-style: none;
     margin: 0;
-    padding: 0 60px 0 0;
+    padding: 0 46px 0 0;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
@@ -798,15 +803,30 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
     justify-content: center;
     align-items: center;
     flex: 0 0 auto;
-    width: 46px;
+    width: 32px;
     height: auto;
     border: none;
     border-radius: 0;
     background: var(--paper);
-    margin: 0 12px 0 0;
-    padding: 0 6px;
+    margin: 0;
+    padding: 0 10px 0 0;
+    align-items: flex-end;
+    position: relative;
+    z-index: 3;
   }
-  .nav-toggle span { width: 17px; height: 2px; margin: 2px 0; background: var(--text-muted); }
+  /* 头条式渐隐：栏目自然滑入汉堡区域，避免出生硬截断 */
+  .nav-strip::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 56px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(247,243,234,0) 0%, rgba(247,243,234,.55) 40%, var(--paper) 78%);
+  }
+  .nav-toggle span { width: 15px; height: 1px; margin: 2px 0; background: var(--text-muted); }
 
   /* 汉堡展开的全部栏目下拉面板 */
   .nav-menu {
