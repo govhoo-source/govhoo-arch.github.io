@@ -16,6 +16,7 @@
   --text-muted:  #68707A;  /* 辅助文字 */
   --border-line: #DED7C8;  /* 分割线 */
   --accent:      #8A6A3F;  /* 点缀色 金棕 */
+  --gold:        #C5A55A;  /* 品牌金：咨询卡与页脚行动按钮统一用色 */
 
   --max-content-width: 780px;
   --border-radius: 6px;
@@ -604,11 +605,11 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   border-color: var(--paper-light);
 }
 .cta-card .btn-primary:hover { color: var(--ink-blue); }
-/* 深蓝咨询卡内的"预约初步咨询"用金色实心＋墨蓝字，压过上面的浅底覆盖 */
+/* 深蓝咨询卡内的"预约初步咨询"用品牌金实心＋墨蓝字，与页脚胶囊同色 */
 .cta-card .btn-primary.btn-cta-green {
-  background: var(--accent);
+  background: var(--gold);
   color: var(--ink-blue);
-  border-color: var(--accent);
+  border-color: var(--gold);
 }
 .cta-card .btn-primary.btn-cta-green:hover { color: var(--ink-blue); filter: brightness(1.06); }
 /* 咨询卡内的承接说明（首次咨询口径），弱化层级不与正文抢注意力 */
@@ -1457,12 +1458,12 @@ section.hero-visual ~ .section .section-title { margin-bottom: 32px; }
 .footer-col h3 { font-size: 14px; font-weight: 600; letter-spacing: .04em; margin-bottom: 20px; }
 .footer-col a { font-size: 14px; line-height: 2.0; }
 .footer-contact-row { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 12px; font-size: 13px; color: #EDE6D8; line-height: 1.6; }
-.footer-contact-row svg { width: 16px; height: 16px; fill: none; stroke: #C5A55A; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; margin-top: 3px; }
+.footer-contact-row svg { width: 16px; height: 16px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; margin-top: 3px; }
 .footer-contact-row a { color: #EDE6D8; font-size: 13px; line-height: 1.6; word-break: break-all; }
 .footer-contact-row a:hover { color: #FFFFFF; }
 .footer-contact-row a.footer-tel { font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: #FFFFFF; letter-spacing: .02em; line-height: 1.2; }
 .footer-contact-row.footer-contact-addr { margin: 0 0 12px; overflow-wrap: break-word; word-break: break-all; }
-.footer-pill { display: inline-block; margin-top: 6px; padding: 8px 20px; border-radius: 999px; background: #C5A55A; color: #172B45 !important; font-size: 13px !important; font-weight: 600; text-decoration: none; }
+.footer-pill { display: inline-block; margin-top: 6px; padding: 8px 20px; border-radius: 999px; background: var(--gold); color: var(--ink-blue) !important; font-size: 13px !important; font-weight: 600; text-decoration: none; }
 .footer-pill:hover { filter: brightness(1.06); text-decoration: none; }
 @media (max-width: 900px) {
   .footer-cols { grid-template-columns: repeat(2, 1fr); gap: 32px; }
