@@ -2,8 +2,8 @@
    familybondlaw.com 站点全局样式
    依据《网站设计开发手册 V1.0》第 2 章
    色彩/字体/变量严格取自表 1、表 2、2.8 节
-   例外：首页首屏 CTA 两个强调色（--btn-cta-green / --btn-cta-khaki），
-   系用户 2026-12-13 指定，仅用于首页首屏按钮，详见 GEO_changes.md
+   2026-12-23 观感改版：首屏 CTA 统一为墨蓝实心＋金色描边，
+   字体系统字体前置，页脚金色线描图标＋胶囊 CTA，详见当日工作日志
    ============================================================ */
 
 /* 2.8 全局样式变量 */
@@ -17,17 +17,13 @@
   --border-line: #DED7C8;  /* 分割线 */
   --accent:      #8A6A3F;  /* 点缀色 金棕 */
 
-  /* 首页首屏 CTA 强调色（用户指定，仅此一对按钮使用） */
-  --btn-green:   #65D072;  /* WhatsApp 绿 */
-  --btn-khaki:   #C0A665;  /* 棕黄/卡其 */
-
   --max-content-width: 780px;
   --border-radius: 6px;
 
-  /* 字体族：思源宋体标题 / 思源黑体正文 / Cormorant Garamond 英文点缀
-     回退顺序为系统宋体与系统无衬线，不回退默认艺术字体 */
-  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
-  --font-sans:  "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* 字体族：系统字体前置保证各端秒开与字重一致，网络字体兜底
+     宋体标题 / 黑体正文 / Cormorant Garamond 英文点缀 */
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --font-sans:  "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
   --font-en:    "Cormorant Garamond", Georgia, serif;
 }
 
@@ -47,7 +43,8 @@ body {
   color: var(--text-body);
   font-family: var(--font-sans);
   font-size: 17px;                     /* 正文基础 17px；文章正文 18px */
-  line-height: 1.8;
+  line-height: 1.85;
+  letter-spacing: .01em;
 }
 
 img {
@@ -75,35 +72,36 @@ a:hover { text-decoration: underline; }
   padding-right: 20px;
 }
 
-/* ---------- 标题 ---------- */
-h1, h2, h3 { font-family: var(--font-serif); color: var(--ink-blue); margin: 0 0 16px; }
-h1 { font-size: 32px; line-height: 1.35; }   /* 页面主标题 32-40px，每页仅一处 */
-h2 { font-size: 24px; line-height: 1.4; }  /* 区块标题 24-28px */
-h3 { font-family: var(--font-sans); font-size: 19px; line-height: 1.5; } /* 卡片标题 18px */
+/* ---------- 标题（2026-12-23 层级校准） ---------- */
+h1, h2, h3 { font-family: var(--font-serif); color: var(--ink-blue); margin: 0 0 16px; letter-spacing: 0; }
+h1 { font-size: 32px; line-height: 1.35; font-weight: 700; }   /* 页面主标题 32-40px，每页仅一处 */
+h2 { font-size: 24px; line-height: 1.4; font-weight: 700; letter-spacing: .02em; }  /* 区块标题 */
+h3 { font-family: var(--font-sans); font-size: 18px; line-height: 1.5; font-weight: 600; } /* 卡片标题 */
 p  { margin: 0 0 18px; }
 
 /* 英文/数字点缀使用 Cormorant Garamond */
 .en { font-family: var(--font-en); }
 
-/* ---------- 区块间距：不小于 64px ---------- */
+/* ---------- 区块间距：留白与底色交替分区，不靠横线 ---------- */
 .section { padding: 52px 0; }
-.section + .section { border-top: 1px solid var(--border-line); }
+.section + .section { border-top: none; }
 
 .section-title {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 .section-title .num {
   font-family: var(--font-en);
-  font-size: 22px;
+  font-size: 20px;
+  font-weight: 400;
   color: var(--accent);       /* 点缀色仅用于编号 */
   line-height: 1;
 }
 
-.lead { font-size: 19px; color: var(--text-body); }
-.muted { color: var(--text-muted); font-size: 15px; } /* 辅助说明 14px */
+.lead { font-size: 19px; color: var(--text-body); letter-spacing: .01em; }
+.muted { color: var(--text-muted); font-size: 13px; letter-spacing: .04em; } /* 辅助说明 */
 
 /* ============================================================
    4.1 顶部导航：高 64px，纸张底色，底部 1px 分割线，不滚动变色
@@ -221,19 +219,19 @@ p  { margin: 0 0 18px; }
   border: 1px solid var(--ink-blue);   /* 次要按钮 透明底墨蓝字1px墨蓝边框 */
 }
 .btn-secondary:hover { color: var(--ink-blue); }
-/* 首页首屏 CTA：绿底白字（预约咨询）/ 卡其底深字（查看领域），仅此一对使用 */
+/* 首页首屏 CTA（2026-12-23 定稿）：墨蓝实心＋金色描边，仅此一对使用 */
 .btn-primary.btn-cta-green {
-  background: var(--btn-green);
+  background: var(--ink-blue);
   color: #FFFFFF;
-  border-color: var(--btn-green);
+  border-color: var(--ink-blue);
 }
-.btn-primary.btn-cta-green:hover { filter: brightness(.93); color: #FFFFFF; }
+.btn-primary.btn-cta-green:hover { background: var(--deep-blue); color: #FFFFFF; }
 .btn-secondary.btn-cta-khaki {
-  background: var(--btn-khaki);
+  background: transparent;
   color: var(--ink-blue);
-  border-color: var(--btn-khaki);
+  border-color: var(--accent);
 }
-.btn-secondary.btn-cta-khaki:hover { filter: brightness(.93); color: var(--ink-blue); }
+.btn-secondary.btn-cta-khaki:hover { background: rgba(138,106,63,.08); color: var(--ink-blue); }
 .btn-group { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
 /* 页头快捷入口：缩小、加粗，手机端更紧凑并整齐换行 */
 .btn-entry { font-size: 14px; font-weight: 700; padding: 9px 16px; }
@@ -439,26 +437,33 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   background: var(--paper);
   padding: 68px 0 56px;
 }
-.hero h1 { max-width: 760px; }
-.hero .subtitle { font-size: 20px; color: var(--text-muted); margin: 16px 0 8px; }
+.hero h1 { max-width: none; font-size: 34px; font-weight: 700; letter-spacing: 0; margin: 0 0 12px; }
+.hero .subtitle { font-size: 18px; color: var(--text-muted); letter-spacing: .01em; margin: 0 0 28px; }
 .hero-problem { max-width: 760px; font-size: 17px; line-height: 1.9; margin: 14px 0 22px; }
-.hero-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 860px; margin: 22px 0 8px; }
-.hero-proof > span { display: flex; flex-direction: column; gap: 4px; background: rgba(248,244,237,.9); padding: 13px 15px; border-radius: var(--border-radius); font-size: 12px; line-height: 1.55; color: var(--text-muted); }
-.hero-proof strong { font-size: 15px; color: var(--ink-blue); }
-.hero-proof-note { font-size: 12px; color: var(--text-muted); margin: 0 0 20px; }
+.hero-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 720px; margin: 0 0 10px; }
+.hero-proof > span { display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,.72); border: none; padding: 14px 16px; border-radius: 4px; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
+.hero-proof strong { font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--ink-blue); }
+.hero-proof-note { font-size: 12px; letter-spacing: .04em; color: var(--text-muted); margin: 0 0 26px; }
+.hero .btn-group { margin-top: 0; }
 @media (max-width: 768px) {
-  .hero-proof { grid-template-columns: 1fr; gap: 8px; }
-  .hero-proof > span { padding: 10px 13px; }
-  .hero-problem { font-size: 16px; }
+  .hero-proof { grid-template-columns: 1fr; gap: 6px; margin: 0 0 8px; }
+  .hero-proof > span { padding: 9px 12px; }
+  .hero-proof strong { font-size: 13px; }
+  .hero-proof-note { margin-bottom: 18px; }
+  .hero h1 { font-size: 26px; line-height: 1.45; }
+  .hero .subtitle { font-size: 15px; margin-bottom: 20px; }
 }
 
-/* 首屏静态主视觉（非轮播）：书房图 + 浅色遮罩，保证文字对比度 */
+/* 首屏静态主视觉（非轮播）：书房图 + 浅色遮罩，右侧完整露出实景 */
 .hero-visual {
   background-color: var(--paper);
   background-size: cover;
   background-position: center right;
   background-repeat: no-repeat;
   position: relative;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
 }
 .hero-visual::before {
   content: "";
@@ -467,38 +472,38 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   /* 左侧浅色遮罩护住文字，向右渐隐露出图片；仅用米白纸张色，不新增色值 */
   background: linear-gradient(90deg,
     var(--paper) 0%,
-    rgba(247,243,234,0.97) 30%,
-    rgba(247,243,234,0.78) 55%,
-    rgba(247,243,234,0.15) 82%,
+    rgba(247,243,234,0.98) 30%,
+    rgba(247,243,234,0.84) 52%,
+    rgba(247,243,234,0.22) 76%,
     rgba(247,243,234,0) 100%);
 }
-.hero-inner { position: relative; z-index: 1; }
+.hero-inner { position: relative; z-index: 1; max-width: 820px; width: 100%; margin: 0; }
 .hero-creed-label {
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 2px;
   color: var(--accent);
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-weight: 700;
 }
 .hero-creed {
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size: 18px;
   color: var(--ink-blue);
   letter-spacing: 4px;
-  margin: 0 0 22px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border-line);
-  display: inline-block;
+  font-weight: 700;
+  margin: 0 0 26px;
+  display: block;
 }
 @media (max-width: 768px) {
-  .hero-visual { background-position: 62% center; }
+  .hero-visual { background-position: 62% center; min-height: auto; padding: 40px 0 44px; display: block; }
   .hero-visual::before {
     background: linear-gradient(90deg,
       var(--paper) 0%,
       rgba(247,243,234,0.95) 55%,
       rgba(247,243,234,0.6) 100%);
   }
-  .hero-creed { font-size: 18px; letter-spacing: 2px; }
+  .hero-inner { width: 100%; }
+  .hero-creed { font-size: 16px; letter-spacing: 3px; margin-bottom: 18px; }
 }
 
 /* ============================================================
@@ -599,13 +604,13 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   border-color: var(--paper-light);
 }
 .cta-card .btn-primary:hover { color: var(--ink-blue); }
-/* 深蓝咨询卡内的"预约初步咨询"保留绿底白字，需压过上面的浅底覆盖 */
+/* 深蓝咨询卡内的"预约初步咨询"用金色实心＋墨蓝字，压过上面的浅底覆盖 */
 .cta-card .btn-primary.btn-cta-green {
-  background: var(--btn-green);
-  color: #FFFFFF;
-  border-color: var(--btn-green);
+  background: var(--accent);
+  color: var(--ink-blue);
+  border-color: var(--accent);
 }
-.cta-card .btn-primary.btn-cta-green:hover { color: #FFFFFF; filter: brightness(.93); }
+.cta-card .btn-primary.btn-cta-green:hover { color: var(--ink-blue); filter: brightness(1.06); }
 /* 咨询卡内的承接说明（首次咨询口径），弱化层级不与正文抢注意力 */
 .cta-card p.cta-note {
   color: #EDE6D8;
@@ -1423,3 +1428,46 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
 /* 团队页：工作流程步骤说明（复用 muted 色，无新增色值） */
 .timeline-step p { margin: 0; color: var(--text-muted); font-size: 15px; line-height: 1.7; }
 .team-advantages .card p { margin: 0; color: var(--text-muted); font-size: 16px; line-height: 1.75; }
+
+/* ============================================================
+   2026-12-23 观感改版：首页区块分层 / 悬浮条收敛 / 页脚金色图标
+   ============================================================ */
+/* 首页：留白加大、底色交替分区，卡片按层级区分 */
+section.hero-visual ~ .section { padding: 72px 0; }
+section.hero-visual ~ .section .section-title { margin-bottom: 32px; }
+#services, #action { background: #F1ECE1; }
+#problems .card { background: rgba(255,255,255,.88); border: 1px solid rgba(222,215,200,.72); }
+#services .card { background: rgba(255,255,255,.74); border: 1px solid transparent; }
+#services .card-link:hover { border-color: var(--border-line); }
+#advantage .card { background: var(--paper-light); border: 1px solid var(--border-line); }
+@media (max-width: 768px) {
+  section.hero-visual ~ .section { padding: 48px 0; }
+}
+
+/* 悬浮联系条收敛（仅桌面，手机端仍为底部横条） */
+.contact-rail { background: var(--paper-light); }
+@media (min-width: 769px) {
+  .contact-rail { box-shadow: 0 4px 14px rgba(16,35,58,.08); }
+  .contact-rail-item { width: 76px; padding: 12px 4px; border-bottom-color: rgba(222,215,200,.6); }
+  .contact-rail-item svg { width: 22px; height: 22px; }
+}
+
+/* 页脚：三栏 + 金色线描图标 + 金色胶囊 CTA，无装饰线 */
+.footer-cols { grid-template-columns: 1fr 1fr 1.25fr; gap: 40px; padding: 56px 20px 12px; }
+.footer-col h3 { font-size: 14px; font-weight: 600; letter-spacing: .04em; margin-bottom: 20px; }
+.footer-col a { font-size: 14px; line-height: 2.0; }
+.footer-contact-row { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 12px; font-size: 13px; color: #EDE6D8; line-height: 1.6; }
+.footer-contact-row svg { width: 16px; height: 16px; fill: none; stroke: #C5A55A; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; margin-top: 3px; }
+.footer-contact-row a { color: #EDE6D8; font-size: 13px; line-height: 1.6; word-break: break-all; }
+.footer-contact-row a:hover { color: #FFFFFF; }
+.footer-contact-row a.footer-tel { font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: #FFFFFF; letter-spacing: .02em; line-height: 1.2; }
+.footer-contact-row.footer-contact-addr { margin: 0 0 12px; overflow-wrap: break-word; word-break: break-all; }
+.footer-pill { display: inline-block; margin-top: 6px; padding: 8px 20px; border-radius: 999px; background: #C5A55A; color: #172B45 !important; font-size: 13px !important; font-weight: 600; text-decoration: none; }
+.footer-pill:hover { filter: brightness(1.06); text-decoration: none; }
+@media (max-width: 900px) {
+  .footer-cols { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+}
+@media (max-width: 768px) {
+  .footer-cols { grid-template-columns: 1fr; gap: 26px; padding: 36px 20px 24px; }
+  .footer-col h3 { margin-bottom: 14px; }
+}
