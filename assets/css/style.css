@@ -16,7 +16,10 @@
   --text-muted:  #68707A;  /* 辅助文字 */
   --border-line: #DED7C8;  /* 分割线 */
   --accent:      #8A6A3F;  /* 点缀色 金棕 */
-  --gold:        #C5A55A;  /* 品牌金：咨询卡与页脚行动按钮统一用色 */
+  --gold:        #C5A55A;  /* 品牌金：仅页脚图标与页脚胶囊 CTA 使用 */
+  /* 首页首屏 / 咨询卡 CTA 强调色（用户 2026-12-13 指定，保留原样） */
+  --btn-green:   #65D072;  /* WhatsApp 绿 */
+  --btn-khaki:   #C0A665;  /* 棕黄/卡其 */
 
   --max-content-width: 780px;
   --border-radius: 6px;
@@ -220,19 +223,19 @@ p  { margin: 0 0 18px; }
   border: 1px solid var(--ink-blue);   /* 次要按钮 透明底墨蓝字1px墨蓝边框 */
 }
 .btn-secondary:hover { color: var(--ink-blue); }
-/* 首页首屏 CTA（2026-12-23 定稿）：墨蓝实心＋金色描边，仅此一对使用 */
+/* 首页首屏 CTA：绿底白字（预约咨询）/ 卡其底深字（查看领域），仅此一对使用 */
 .btn-primary.btn-cta-green {
-  background: var(--ink-blue);
+  background: var(--btn-green);
   color: #FFFFFF;
-  border-color: var(--ink-blue);
+  border-color: var(--btn-green);
 }
-.btn-primary.btn-cta-green:hover { background: var(--deep-blue); color: #FFFFFF; }
+.btn-primary.btn-cta-green:hover { filter: brightness(.93); color: #FFFFFF; }
 .btn-secondary.btn-cta-khaki {
-  background: transparent;
+  background: var(--btn-khaki);
   color: var(--ink-blue);
-  border-color: var(--accent);
+  border-color: var(--btn-khaki);
 }
-.btn-secondary.btn-cta-khaki:hover { background: rgba(138,106,63,.08); color: var(--ink-blue); }
+.btn-secondary.btn-cta-khaki:hover { filter: brightness(.93); color: var(--ink-blue); }
 .btn-group { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
 /* 页头快捷入口：缩小、加粗，手机端更紧凑并整齐换行 */
 .btn-entry { font-size: 14px; font-weight: 700; padding: 9px 16px; }
@@ -607,13 +610,13 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
   border-color: var(--paper-light);
 }
 .cta-card .btn-primary:hover { color: var(--ink-blue); }
-/* 深蓝咨询卡内的"预约初步咨询"用品牌金实心＋墨蓝字，与页脚胶囊同色 */
+/* 深蓝咨询卡内的"预约初步咨询"保留绿底白字，需压过上面的浅底覆盖 */
 .cta-card .btn-primary.btn-cta-green {
-  background: var(--gold);
-  color: var(--ink-blue);
-  border-color: var(--gold);
+  background: var(--btn-green);
+  color: #FFFFFF;
+  border-color: var(--btn-green);
 }
-.cta-card .btn-primary.btn-cta-green:hover { color: var(--ink-blue); filter: brightness(1.06); }
+.cta-card .btn-primary.btn-cta-green:hover { color: #FFFFFF; filter: brightness(.93); }
 /* 咨询卡内的承接说明（首次咨询口径），弱化层级不与正文抢注意力 */
 .cta-card p.cta-note {
   color: #EDE6D8;
@@ -1445,14 +1448,6 @@ section.hero-visual ~ .section .section-title { margin-bottom: 32px; }
 #advantage .card { background: var(--paper-light); border: 1px solid var(--border-line); }
 @media (max-width: 768px) {
   section.hero-visual ~ .section { padding: 48px 0; }
-}
-
-/* 悬浮联系条收敛（仅桌面，手机端仍为底部横条） */
-.contact-rail { background: var(--paper-light); }
-@media (min-width: 769px) {
-  .contact-rail { box-shadow: 0 4px 14px rgba(16,35,58,.08); }
-  .contact-rail-item { width: 76px; padding: 12px 4px; border-bottom-color: rgba(222,215,200,.6); }
-  .contact-rail-item svg { width: 22px; height: 22px; }
 }
 
 /* 页脚：三栏 + 金色线描图标 + 金色胶囊 CTA，无装饰线 */
