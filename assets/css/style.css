@@ -478,7 +478,9 @@ table tbody tr:last-child td { border-bottom: 2px solid var(--ink-blue); }
     rgba(247,243,234,0.22) 76%,
     rgba(247,243,234,0) 100%);
 }
-.hero-inner { position: relative; z-index: 1; max-width: 820px; width: 100%; margin: 0; }
+/* 首屏内容沿用 .container-wide 的居中定位，使左边与页头、下方区块对齐；内部内容限宽 780px */
+.hero-inner { position: relative; z-index: 1; width: 100%; }
+.hero-inner > * { max-width: 780px; }
 .hero-creed-label {
   font-size: 12px;
   letter-spacing: 2px;
