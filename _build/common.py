@@ -46,6 +46,7 @@ LAWYER_LANGS = ["zh-Hans", "en", "yue"]
 LAWYER_SAMEAS = [
     "https://www.wintell.cn/#/person/legacy-card-836356929736773",
     "https://sf.sz.gov.cn/attachment/1/1737/1737666/12926510.pdf",
+    "https://baike.baidu.com/item/康雪崧",
 ]
 # 人物实体描述：仅使用 about 页正文已有事实，供 AI 抽取人物概要。
 LAWYER_DESC = (
