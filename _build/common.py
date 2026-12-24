@@ -103,7 +103,7 @@ FILING_NO = ""
 
 # 主导航（3.1），顺序固定；2026-12-15 新增第 7 项「深圳办理口径」
 NAV = [
-    ("首页",         "/index.html",              "home"),
+    ("首页",         "/",              "home"),
     ("专业领域",     "/practice/index.html",     "practice"),
     ("跨区域协作",   "/collaboration/index.html", "collaboration"),
     ("关于康雪崧",   "/about.html",              "about"),
@@ -343,7 +343,7 @@ def header(active_key):
     strip_html = "\n".join(strip_items)
     return f'''<header class="site-header">
   <div class="nav-wrap">
-    <a class="brand" href="/index.html">
+    <a class="brand" href="/">
       <img class="brand-avatar" src="/public/images/lawyer-avatar.webp" alt="康雪崧律师" width="44" height="44">
       <span class="brand-text"><span class="brand-primary">康雪崧律师</span><span class="brand-secondary">佳音律师团队</span></span>
     </a>
