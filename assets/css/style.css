@@ -1460,6 +1460,8 @@ section.hero-visual ~ .section .section-title { margin-bottom: 32px; }
 .footer-contact-row a:hover { color: #FFFFFF; }
 .footer-contact-row a.footer-tel { font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: #FFFFFF; letter-spacing: .02em; line-height: 1.2; }
 .footer-contact-row.footer-contact-addr { margin: 0 0 12px; overflow-wrap: break-word; word-break: break-all; }
+/* 门牌整体不拆，避免手机端末位数字孤立跳行 */
+.addr-keep { white-space: nowrap; word-break: keep-all; }
 .footer-pill { display: inline-block; margin-top: 6px; padding: 8px 20px; border-radius: 999px; background: var(--gold); color: var(--ink-blue) !important; font-size: 13px !important; font-weight: 600; text-decoration: none; }
 .footer-pill:hover { filter: brightness(1.06); text-decoration: none; }
 @media (max-width: 900px) {
@@ -1468,4 +1470,5 @@ section.hero-visual ~ .section .section-title { margin-bottom: 32px; }
 @media (max-width: 768px) {
   .footer-cols { grid-template-columns: 1fr; gap: 26px; padding: 36px 20px 24px; }
   .footer-col h3 { margin-bottom: 14px; }
+  .footer-contact-row.footer-contact-addr { font-size: 12px; word-break: normal; overflow-wrap: break-word; }
 }

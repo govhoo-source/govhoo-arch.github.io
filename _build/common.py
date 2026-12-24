@@ -11,7 +11,7 @@ CANONICAL_BASE = "https://www.familybondlaw.com"
 BASE = CANONICAL_BASE  # 兼容既有引用
 SITE_NAME = "康雪崧律师｜佳音律师团队"   # 品牌主次：律师个人IP第一，服务团队第二；FamilyBond仅作辅助视觉品牌
 BRAND = SITE_NAME     # 兼容既有引用，二者必须同值
-CSS_VERSION = "20261223e"   # 每次改 style.css 后递增，避免 Cloudflare 缓存旧版样式
+CSS_VERSION = "20261223f"   # 每次改 style.css 后递增，避免 Cloudflare 缓存旧版样式
 # G06：title 品牌段单独常量，突出自然人律师 IP；与机构/站点名 SITE_NAME 分开，互不影响。
 TITLE_BRAND = "康雪崧律师"                      # 全站 title 品牌段（团队页除外）
 TEAM_TITLE_BRAND = "佳音律师团队｜康雪崧律师领衔"  # 团队页 title 品牌段（唯一例外）
@@ -87,6 +87,8 @@ CERTS = [
 JSJ_FORM_URL = "https://qddvxjaw.jsjform.com/f/NIRIl0"
 EMAIL = "kangxuesong@wintell.cn"
 ADDRESS = "广东省深圳市福田区中心四路嘉里建设广场2座2001"
+# 页脚地址换行保护：在路名与大厦门牌之间允许换行，门牌整体不拆，避免末位数字孤立跳行
+ADDRESS_HEAD, ADDRESS_KEEP = ADDRESS[:13], ADDRESS[13:]
 # 专业任职（登载信息表“社会活动”栏，作为正式登记材料，核实后上线）
 PRO_QUAL = ("广东省律师协会信托与财富管理法律专业委员会委员；"
             "深圳市律师协会家族财富管理法律专业委员会委员；"
@@ -450,7 +452,7 @@ def footer():
       <div class="footer-contact">
         <p class="footer-contact-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg><a class="footer-tel" href="tel:{PHONE_MOBILE.replace(' ', '')}">{PHONE_MOBILE}</a></p>
         <p class="footer-contact-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-        <p class="footer-contact-row footer-contact-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>{ADDRESS}</span></p>
+        <p class="footer-contact-row footer-contact-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>{ADDRESS_HEAD}<span class="addr-keep">{ADDRESS_KEEP}</span></span></p>
         <a class="footer-pill" href="/contact.html">预约初步咨询 →</a>
       </div>
     </div>
