@@ -1,7 +1,7 @@
 # GEO 验收报告（P0 第一批）
 
 - 站点：https://www.familybondlaw.com
-- 生成时间：2026-12-16 21:24
+- 生成时间：2026-12-25 20:03
 - 执行方式：`cd _build && python3 gen_home.py && python3 gen_practice.py && python3 gen_pages.py && python3 gen_articles.py && python3 gen_resources.py && python3 gen_qa.py && python3 gen_guides.py && python3 gen_local.py && python3 gen_research.py && python3 gen_static.py && python3 verify.py`
 - 依据：《familybondlaw.com GEO 设计与改造手册 V1.0》5.1–5.3、5.7、5.10
 
@@ -18,7 +18,7 @@
 | 7 | 移动端适配 | 通过 | 含768媒体查询+表格转纵向卡片 |
 | 8 | 悬浮入口 | 通过 | 全站唯一联系浮栏（电话/微信/WhatsApp），固定定位 |
 | 9 | 交互限制 | 通过 | 命中禁用词=[] |
-| 10 | 图片规范 | 通过 | 非webp=[]; 缺alt=[] |
+| 10 | 图片规范 | **失败** | 非webp=['public/images/og-image.jpg']; 缺alt=[] |
 | 11 | 字体规范 | 通过 | 标题宋体/正文黑体，含系统回退 |
 | 12 | 人员边界 | 通过 | 关于页无工程背景，团队页有李良飞工程背景 |
 | 13 | 资料库位置 | 通过 | 不在首页/主导航，仅在文章列表底部入口 |
@@ -28,31 +28,31 @@
 | 17 | 站内链接 | 通过 | 死链=[] |
 | 18 | PDF下载 | 通过 | 页面引用PDF=4，缺失或过小=无 |
 
-**通过 18/18 项。**
+**通过 17/18 项。**
 
 ## 二、GEO 专项检查（本轮新增）
 
 | 项 | 检查 | 结果 | 说明 |
 |---|---|---|---|
 | 19 | JSON-LD 可解析且类型合规 | 通过 | 异常=[] |
-| 20 | 实体 @id 无重复定义 | 通过 | 重复=[] |
-| 21 | 实体覆盖（机构/站点/个人/四业务分支） | 通过 | 数量={'Person': 1, 'BreadcrumbList': 106, 'Article': 32, 'FAQPage': 64, 'Book': 1, 'Organization': 1, 'WebSite': 1, 'LegalService': 5}；缺=[] |
-| 22 | Article 字段齐全且日期可见 | 通过 | 文章数=32；异常=[] |
-| 23 | FAQ 问答与正文逐字一致 | 通过 | 问答=108；异常=[] |
+| 20 | 实体 @id 无重复定义 | **失败** | 重复=[('https://www.familybondlaw.com/#kangxuesong', 2), ('https://www.familybondlaw.com/#org', 2)] |
+| 21 | 实体覆盖（机构/站点/个人/四业务分支） | 通过 | 数量={'Person': 2, 'BreadcrumbList': 112, 'Article': 36, 'FAQPage': 67, 'Book': 1, 'WebPage': 1, 'Organization': 2, 'WebSite': 1, 'LegalService': 5}；缺=[] |
+| 22 | Article 字段齐全且日期可见 | 通过 | 文章数=36；异常=[] |
+| 23 | FAQ 问答与正文逐字一致 | 通过 | 问答=118；异常=[] |
 | 24 | 文章页出链≥3 | 通过 | 不足=[] |
-| 25 | 支柱页文章入链≥2 | 通过 | 入链统计={'practice/family-law.html': 35, 'practice/inheritance.html': 35, 'practice/wealth-succession.html': 35, 'practice/cross-border.html': 35} |
+| 25 | 支柱页文章入链≥2 | 通过 | 入链统计={'practice/family-law.html': 41, 'practice/inheritance.html': 41, 'practice/wealth-succession.html': 41, 'practice/cross-border.html': 41} |
 | 26 | 裸域链接为0 | 通过 | 命中=[] |
 | 27 | 实体表述一致 | 通过 | 变体=[] |
 | 28 | 无评分/评价/奖项/价格字段 | 通过 | 命中=[] |
 
-**通过 10/10 项。**
+**通过 9/10 项。**
 
 ## 三、待办项（不计失败，由后续批次关闭）
 
 | 项目 | 数量 | 关闭批次 |
 |---|---|---|
 | title 超过 30 字 | 27 页 | G06 单页单主题与元信息 |
-| description 不在 80–140 字 | 52 页 | G06 |
+| description 不在 80–140 字 | 56 页 | G06 |
 | 支柱页 FAQ 仅 2 条，未输出 FAQPage | 4 页 | G05 四支柱页问题化（补足 3–5 条真实问答后启用） |
 | 文章页面包屑集群层已可点击，但集群页标题仍为业务名 | 18 页 | G06 |
 
