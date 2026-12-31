@@ -1472,3 +1472,90 @@ section.hero-visual ~ .section .section-title { margin-bottom: 32px; }
   .footer-col h3 { margin-bottom: 14px; }
   .footer-contact-row.footer-contact-addr { font-size: 12px; word-break: normal; overflow-wrap: break-word; }
 }
+
+/* ============================================================
+   2026-12-31 改版（CSS_VERSION 20261231a）：
+   ① 页脚紧凑方案 B（站点导航两列）；② 栏目归档页单栏列表；
+   ③ 联系页分流卡＋免留资速判。均不新增装饰线、不改按钮配色口径。
+   ============================================================ */
+/* ① 页脚紧凑方案 B */
+.site-footer { margin-top: 32px; }
+.footer-cols { grid-template-columns: 1fr 1fr 1.25fr; gap: 40px; padding: 28px 20px 4px; }
+.footer-col h3 { margin-bottom: 10px; }
+.footer-col li { margin-bottom: 4px; }
+.footer-col a { line-height: 1.65; }
+.footer-col:nth-child(2) ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.footer-contact-row { margin: 0 0 9px; }
+.footer-pill { margin-top: 4px; padding: 7px 18px; }
+.footer-bottom { margin-top: 10px; padding: 14px 20px 24px; }
+@media (max-width: 900px) {
+  .footer-col:nth-child(2) ul { display: block; }
+}
+@media (max-width: 768px) {
+  .site-footer { margin-top: 32px; }
+  .footer-cols { padding: 26px 20px 6px; }
+}
+
+/* ② 栏目归档页单栏列表（借 trust-one.com 密度，按品牌规范不加装饰线） */
+.single-wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 44px; }
+.single-panel { background: var(--paper-light); border-radius: 16px; padding: 10px 32px 26px; box-shadow: 0 6px 26px rgba(23,43,69,.05); }
+.single-panel h2 { font-size: 21px; margin: 22px 0 8px; }
+.single-row { display: block; text-decoration: none; color: inherit; padding: 22px 16px; border-radius: 10px; transition: background .15s; }
+.single-row:hover { background: var(--paper); text-decoration: none; }
+.single-row h3 { font-family: var(--font-sans); font-size: 19px; font-weight: 700; line-height: 1.5; color: var(--ink-blue); margin: 0 0 8px; }
+.single-row p { font-size: 14.5px; color: var(--text-muted); line-height: 1.75; margin: 0 0 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.single-row .meta { font-size: 12.5px; color: var(--accent); font-family: var(--font-sans); }
+.single-section-title { font-size: 22px; margin: 36px 0 6px; }
+@media (max-width: 768px) {
+  .single-panel { padding: 10px 18px 20px; }
+  .single-row { padding: 18px 8px; }
+}
+
+/* ③ 联系页分流卡＋免留资速判 */
+.cp-intro, .cp-quiz-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.cp-intro { padding-top: 8px; }
+.cp-intro h2 { font-size: 26px; margin: 0 0 8px; }
+.cp-intro > p { color: var(--text-muted); font-size: 15px; margin: 0 0 22px; line-height: 1.8; }
+.cp-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.cp-card { background: var(--paper-light); border-radius: 16px; padding: 28px 30px; box-shadow: 0 6px 26px rgba(23,43,69,.05); }
+.cp-eyebrow { font-family: var(--font-sans); font-size: 12px; letter-spacing: .06em; color: var(--accent); margin: 0 0 8px; }
+.cp-card h3 { font-size: 22px; margin: 0 0 10px; }
+.cp-card p { font-size: 14.5px; color: var(--text-muted); line-height: 1.8; margin: 0 0 12px; }
+.cp-tags { font-family: var(--font-sans); font-size: 13px; color: var(--accent); line-height: 1.9; margin: 0 0 20px; }
+.cp-card .btn-cta-green { background: var(--btn-green); color: #FFFFFF; }
+.cp-bypass { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  background: var(--paper-light); border-radius: 14px; padding: 16px 22px; margin-top: 18px; }
+.cp-bypass p { margin: 0; font-size: 14px; color: var(--text-body); }
+.cp-bypass a { font-weight: 600; color: var(--ink-blue); text-decoration: none; }
+.cp-bypass .btn-khaki { display: inline-block; background: var(--btn-khaki); color: var(--ink-blue);
+  border-radius: 999px; padding: 8px 18px; font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cp-quiz-wrap { margin-top: 26px; }
+.cp-quiz { background: var(--paper-light); border-radius: 16px; padding: 30px 34px; box-shadow: 0 6px 26px rgba(23,43,69,.05); }
+.cp-quiz h2 { font-size: 24px; margin: 0 0 8px; }
+.cp-quiz .cp-sub { font-size: 14px; color: var(--text-muted); margin: 0 0 24px; line-height: 1.8; }
+.cp-q { margin: 0 0 22px; }
+.cp-q-title { font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--ink-blue); margin: 0 0 10px; }
+.cp-q-title .n { display: inline-block; min-width: 22px; color: var(--accent); font-weight: 500; }
+.cp-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.cp-opt { border: 1px solid var(--border-line); background: #FFFFFF; color: var(--text-body); border-radius: 999px;
+  padding: 7px 15px; font-size: 13.5px; font-family: var(--font-sans); cursor: pointer; transition: background .15s; }
+.cp-opt.on { background: var(--ink-blue); color: #FFFFFF; border-color: var(--ink-blue); font-weight: 600; }
+.cp-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+.cp-actions button { border: none; background: var(--btn-green); color: #FFFFFF; border-radius: 999px;
+  padding: 10px 26px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; }
+.cp-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.cp-actions span { font-size: 13px; color: var(--accent); }
+.cp-result { display: none; margin-top: 26px; padding: 24px 26px; background: #FFFFFF; border-radius: 12px; }
+.cp-result.show { display: block; }
+.cp-result h3 { font-size: 20px; margin: 0 0 12px; }
+.cp-result h4 { font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--ink-blue); margin: 16px 0 6px; }
+.cp-result p, .cp-result li { font-size: 14px; color: var(--text-muted); line-height: 1.85; }
+.cp-result ul { margin: 0; padding-left: 20px; }
+.cp-result .cp-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.cp-result .cp-links a { font-size: 13.5px; color: var(--ink-blue); background: var(--paper); padding: 6px 12px; border-radius: 8px; text-decoration: none; }
+.cp-note { font-size: 12.5px; color: var(--accent); line-height: 1.8; margin: 16px 0 0; }
+@media (max-width: 760px) {
+  .cp-split { grid-template-columns: 1fr; }
+  .cp-card, .cp-quiz { padding: 22px 20px; }
+  .cp-bypass { flex-direction: column; align-items: flex-start; }
+}

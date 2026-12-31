@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.familybondlaw.com/public/images/og-image.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261224a">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261231a">
   <!-- 头条搜索自动收录：访客浏览时自动推送链接给头条蜘蛛（只对头条/豆包生效，不影响百度） -->
   <script>
   (function(){
@@ -46,7 +46,7 @@
           "@type": "ListItem",
           "position": 1,
           "name": "首页",
-          "item": "https://www.familybondlaw.com/index.html"
+          "item": "https://www.familybondlaw.com/"
         },
         {
           "@type": "ListItem",
@@ -105,6 +105,46 @@
     <h1>联系与预约咨询</h1>
   </div>
 </section>
+
+<div class="cp-intro">
+  <h2>您想先做什么？</h2>
+  <p>先按问题类型分流，再进入预约；也可以先不填表，用免留资速判看清办理路径与材料清单。</p>
+  <div class="cp-split">
+    <div class="cp-card">
+      <p class="cp-eyebrow">面向个人与家庭</p>
+      <h3>婚姻家事与继承</h3>
+      <p>处理离婚、子女抚养、财产分割、遗产继承与涉港继承等具体争议与过户办理。</p>
+      <p class="cp-tags">离婚与分居 · 子女抚养 · 夫妻财产分割 · 遗嘱与法定继承 · 涉港继承 · 房产继承过户</p>
+      <a class="btn btn-primary btn-cta-green" href="#cp-form">预约此类初步咨询 →</a>
+    </div>
+    <div class="cp-card">
+      <p class="cp-eyebrow">面向家庭与家族企业</p>
+      <h3>家族财富与企业资产</h3>
+      <p>梳理家企财产边界、股权与跨境资产安排、传承结构与家族财富传承的合规路径。</p>
+      <p class="cp-tags">家企财产边界 · 股权与夫妻财产 · 家族财富传承 · 遗嘱与信托衔接 · 跨境资产安排</p>
+      <a class="btn btn-primary btn-cta-green" href="#cp-form">预约此类初步咨询 →</a>
+    </div>
+  </div>
+  <div class="cp-bypass">
+    <p>还不确定属于哪一类？<a href="#cp-quiz">回答 6 个问题，当场看办理路径与材料清单</a>，不用留联系方式。只想先问个问题，可直接跳到<a href="#qr">微信 / WhatsApp 咨询</a>。</p>
+    <a class="btn-khaki" href="#cp-quiz">先做免留资速判 →</a>
+  </div>
+</div>
+
+
+<div class="cp-quiz-wrap" id="cp-quiz">
+  <div class="cp-quiz">
+    <h2>先理清方向：6 个问题，当场看办理路径与材料清单</h2>
+    <p class="cp-sub">不用注册、不用留联系方式，大约 1 分钟。结果仅根据公开办理规则与常见实务流程生成一般性提示，不构成针对具体案件的法律意见，也不代替律师对证据与个案事实的判断。</p>
+    <div id="cp-questions"></div>
+    <div class="cp-actions">
+      <button type="button" id="cp-submit" disabled>查看办理路径与材料清单</button>
+      <span id="cp-progress">已答 0 / 6</span>
+    </div>
+    <div class="cp-result" id="cp-result" aria-live="polite"></div>
+  </div>
+</div>
+
 <section class="section">
   <div class="container-wide">
     <div class="grid contact-grid">
@@ -137,7 +177,7 @@
       </div>
       <!-- 右栏：预约表单（金数据承载，客户填写后直接送达团队） -->
       <div>
-        <h2>预约表单</h2>
+        <h2 id="cp-form">预约表单</h2>
         <p class="muted">请填写下方表单，提交后我们会尽快与您联系。</p>
         <div class="jsj-form-wrap">
           <iframe class="jsj-form" src="https://qddvxjaw.jsjform.com/f/NIRIl0" title="法律咨询预约表单" loading="lazy" referrerpolicy="no-referrer-when-downgrade">您的浏览器不支持内嵌表单，请<a href="https://qddvxjaw.jsjform.com/f/NIRIl0" target="_blank" rel="noopener">点击此处填写预约表单</a>。</iframe>
@@ -177,6 +217,88 @@
     </div>
   </div>
 </section>
+
+<script>
+(function(){
+  var Q = [
+    {k:'goal', t:'最想解决的是哪件事', o:['离婚与财产分割','子女抚养与探望','遗产继承与过户','家族财富与家企隔离','跨境家事']},
+    {k:'region', t:'是否涉及中国香港、中国澳门或境外因素', o:['不涉及','涉及，已明确法域','涉及，但还不清楚']},
+    {k:'asset', t:'主要涉及哪类财产', o:['房产','公司股权或企业资产','存款与金融资产','保险或信托','多种或暂不清楚']},
+    {k:'stage', t:'目前处在哪个阶段', o:['还在考虑','已协商但未达成一致','已起诉或已收到法院文书','情况紧急']},
+    {k:'doc', t:'手上是否已有书面文件', o:['有协议或遗嘱','有公证或法院文书','没有','不确定']},
+    {k:'need', t:'希望先得到什么', o:['办理路径与顺序','先准备哪些材料','相关规则与文章','预约初步沟通']}
+  ];
+  var A = {};
+  var box = document.getElementById('cp-questions');
+  if (!box) return;
+  box.innerHTML = Q.map(function(q,i){
+    return '<div class="cp-q"><p class="cp-q-title"><span class="n">'+(i+1)+'.</span> '+q.t+'</p><div class="cp-opts">'+
+      q.o.map(function(o){ return '<button type="button" class="cp-opt" data-k="'+q.k+'" data-v="'+o+'">'+o+'</button>'; }).join('')+
+      '</div></div>';
+  }).join('');
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('.cp-opt'); if(!b) return;
+    var k = b.getAttribute('data-k');
+    Array.prototype.forEach.call(box.querySelectorAll('.cp-opt[data-k="'+k+'"]'), function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); A[k] = b.getAttribute('data-v');
+    var n = Object.keys(A).length;
+    document.getElementById('cp-progress').textContent = '已答 '+n+' / 6';
+    document.getElementById('cp-submit').disabled = n < 6;
+  });
+  var links = {
+    hk: ['<a href="/articles/research/hk-estate-inheritance.html">涉港继承在深圳怎么办理</a>',
+         '<a href="/local/hk-inheritance-documents.html">涉港继承材料清单</a>',
+         '<a href="/collaboration/index.html">大湾区跨境家事·三地法域索引</a>'],
+    inherit: ['<a href="/local/inheritance-materials.html">继承办理材料清单</a>',
+              '<a href="/local/inheritance-notary.html">继承公证与过户路径</a>'],
+    property: ['<a href="/articles/rules/community-property.html">夫妻共同财产认定范围</a>',
+               '<a href="/articles/rules/separate-property.html">夫妻个人财产范围</a>'],
+    biz: ['<a href="/articles/succession/family-business-boundary.html">家企财产边界怎么划</a>',
+          '<a href="/articles/perspectives/shenzhen-family-lawyer-selection.html">深圳婚姻家事律师怎么选</a>']
+  };
+  document.getElementById('cp-submit').addEventListener('click', function(){
+    var path = [], mats = [], rel = [];
+    if(A.goal === '离婚与财产分割' || A.goal === '子女抚养与探望'){
+      path.push('先明确争议焦点（子女抚养、财产范围或债务性质），再判断适合协商、调解还是诉讼路径。');
+      mats.push('结婚证或婚姻登记档案、子女出生医学证明、房产与车辆登记信息、常用账户对账单');
+      rel = rel.concat(links.property);
+      if(A.asset === '公司股权或企业资产'){ mats.push('公司章程、工商与股权档案、出资与分红记录'); }
+    } else if(A.goal === '遗产继承与过户'){
+      path.push('先确认继承方式（遗嘱继承或法定继承）、继承人范围与遗产所在地，再确定公证、诉讼或登记过户顺序。');
+      mats.push('被继承人死亡证明、亲属关系证明、遗嘱原件（如有）、不动产权属证明');
+      rel = rel.concat(links.inherit);
+    } else if(A.goal === '家族财富与家企隔离'){
+      path.push('先把家庭财产与企业财产、个人债务与企业债务的边界梳理清楚，再讨论传承工具与文件安排。');
+      mats.push('股权与工商档案、夫妻财产约定或遗嘱（如有）、主要资产清单、相关保险合同');
+      rel = rel.concat(links.biz);
+    } else {
+      path.push('先确定涉内外的程序顺序与连接点（人、财产、程序），再按各法域要求准备材料，避免境外程序与内地程序相互冲突。');
+      mats.push('身份与居留文件、婚姻与亲属关系证明、境内外财产权属证明、既往公证认证文书');
+      rel = rel.concat(links.hk);
+    }
+    if(A.region !== '不涉及'){
+      path.push('案件同时涉及两个以上法域时，应先确定程序先后顺序与准据法适用边界，再进入实体分割或继承判断。');
+      if(rel.indexOf(links.hk[0]) === -1) rel = rel.concat(links.hk.slice(0,1));
+    }
+    if(A.stage === '情况紧急'){
+      path.push('如涉及人身危险、紧急保全或转移财产风险，应优先直接电话联系，不等待网页表单回复。');
+    }
+    if(A.doc === '没有' || A.doc === '不确定'){
+      mats.push('尚未取得的材料可在首次沟通时说明情况，由律师判断能否通过调查令、法院调取或公证程序取得');
+    }
+    if(A.need === '预约初步沟通'){ path.push('上述仅为一般性路径提示；如需结合个案事实与证据判断，可预约首次 15 分钟电话沟通。'); }
+    var out = '<h3>初步路径提示</h3><ul>'+path.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'
+      + '<h4>建议先整理的材料</h4><ul>'+mats.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'
+      + '<h4>建议先读</h4><div class="cp-links">'+rel.slice(0,3).map(function(x){return x;}).join('')+'</div>'
+      + '<p class="cp-note">以上提示基于公开办理规则与常见实务流程，仅按您所选的事实组合给出，不构成针对具体案件的法律意见，也不对结果作出承诺；个案结论取决于全部事实与证据，准据法与属地规则需另行核验。本速判不收集姓名、手机号等联系方式。</p>'
+      + '<div class="cp-actions" style="margin-top:14px"><a class="btn btn-primary btn-cta-green" href="#cp-form">预约初步咨询 →</a></div>';
+    var r = document.getElementById('cp-result');
+    r.innerHTML = out; r.classList.add('show');
+    r.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+})();
+</script>
+
 </main>
 <footer class="site-footer">
   <div class="footer-cols">
