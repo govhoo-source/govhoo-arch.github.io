@@ -11,7 +11,7 @@ CANONICAL_BASE = "https://www.familybondlaw.com"
 BASE = CANONICAL_BASE  # 兼容既有引用
 SITE_NAME = "康雪崧律师｜佳音律师团队"   # 品牌主次：律师个人IP第一，服务团队第二；FamilyBond仅作辅助视觉品牌
 BRAND = SITE_NAME     # 兼容既有引用，二者必须同值
-CSS_VERSION = "20261224a"   # 每次改 style.css 或全站模板后递增，避免 Cloudflare 缓存旧版
+CSS_VERSION = "20270102a"   # 每次改 style.css 或全站模板后递增，避免 Cloudflare 缓存旧版
 
 # Cloudflare Web Analytics（手动安装，域名锁定 token；仅匿名页面浏览，无 Cookie／个人标识）
 ANALYTICS_SNIPPET = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "532c60a8a878409e8ebb4faefc17299a"}'></script><!-- End Cloudflare Web Analytics -->"""

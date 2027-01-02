@@ -1560,3 +1560,44 @@ section.hero-visual ~ .section .section-title { margin-bottom: 32px; }
   .cp-card, .cp-quiz { padding: 22px 20px; }
   .cp-bypass { flex-direction: column; align-items: flex-start; }
 }
+
+/* ============================================================
+   文章详情页编排扩充（2027-01-02）：工具条 + 右栏最新文章 + 页尾相关文章卡片
+   仅用既有品牌色与浅底色块分层，不加装饰线
+   ============================================================ */
+.article-tools { display: flex; gap: 10px; margin: 14px 0 22px; flex-wrap: wrap; }
+.article-tools button { font-family: var(--font-sans); font-size: 13px; color: var(--ink-blue);
+  background: var(--paper-light); border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+.article-tools button:hover { background: #F1ECE1; }
+.article-toc { padding: 20px 20px 22px; }
+.aside-latest { margin-top: 28px; }
+.aside-latest h3 { font-size: 15px; color: var(--text-muted); margin: 0 0 12px; }
+.latest-list { list-style: none; padding: 0; margin: 0; }
+.latest-list li { background: #FFFFFF; border-radius: 4px; padding: 11px 12px; margin-bottom: 8px; }
+.latest-list li a { display: block; font-family: var(--font-serif); font-size: 14px; line-height: 1.55;
+  font-weight: 600; color: var(--ink-blue); text-decoration: none; }
+.latest-list li a:hover { color: var(--accent); }
+.latest-list time { display: block; margin-top: 5px; font-size: 12px; color: var(--text-muted); }
+.aside-more { display: block; margin-top: 10px; font-size: 13px; color: var(--accent);
+  text-decoration: none; text-align: right; }
+.related-section { max-width: 1080px; margin: 12px auto 72px; padding: 0 20px; }
+.related-section > h2 { font-size: 24px; margin: 0 0 24px; }
+.related-list { display: flex; flex-direction: column; gap: 18px; }
+.related-card { display: grid; grid-template-columns: 230px 1fr; gap: 26px; align-items: stretch;
+  background: var(--paper-light); border-radius: 6px; padding: 18px; }
+.related-cover { min-height: 140px; border-radius: 4px; padding: 18px; display: flex; flex-direction: column;
+  justify-content: flex-end; color: #FFFFFF; background: linear-gradient(135deg, var(--ink-blue) 0%, #343A40 100%); }
+.related-cover.tone-2 { background: linear-gradient(135deg, var(--deep-blue) 0%, var(--accent) 100%); }
+.related-cover.tone-3 { background: linear-gradient(135deg, var(--ink-blue) 0%, #C0A665 100%); }
+.related-cover span { font-family: var(--font-sans); font-size: 12px; letter-spacing: .08em; opacity: .9; }
+.related-cover strong { font-family: var(--font-serif); font-size: 19px; line-height: 1.4; margin-top: 8px; }
+.related-card h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.45; }
+.related-card h3 a { color: var(--ink-blue); text-decoration: none; }
+.related-card h3 a:hover { color: var(--accent); }
+.related-meta { font-size: 13px; color: var(--text-muted); margin: 0 0 10px; }
+.related-excerpt { font-size: 15px; line-height: 1.75; color: var(--text-body); margin: 0 0 12px; }
+.related-more { font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 600; }
+@media (max-width: 768px) {
+  .related-card { grid-template-columns: 1fr; gap: 14px; }
+  .related-cover { min-height: 96px; }
+}
