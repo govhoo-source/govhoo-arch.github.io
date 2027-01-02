@@ -1607,3 +1607,31 @@ section.hero-visual ~ .section .section-title { margin-bottom: 32px; }
   .related-card { grid-template-columns: 1fr; gap: 14px; }
   .related-cover { min-height: 96px; }
 }
+
+
+/* ============================================================
+   2027-01-02 栏目左对齐与右侧速览（CSS_VERSION 20270102d）
+   ============================================================ */
+.page-layout { max-width: 1080px; margin: 0 auto; padding: 0 20px; display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; }
+.page-main .container { max-width: 100% !important; margin: 0 !important;
+  padding-left: 0 !important; padding-right: 0 !important; }
+.page-aside { position: sticky; top: 62px; padding-top: 40px; }
+.aside-card { background: var(--paper-light); border-radius: var(--border-radius); padding: 20px 22px;
+  box-shadow: 0 6px 26px rgba(23,43,69,.05); margin-bottom: 18px; }
+.aside-card h3 { font-family: var(--font-sans); font-size: 16px; font-weight: 700; color: var(--ink-blue); margin: 0 0 10px; }
+.aside-card p, .aside-card li { font-size: 13.5px; line-height: 1.85; color: var(--text-muted); margin: 0 0 8px; }
+.aside-card ul { margin: 0; padding-left: 18px; }
+.aside-card a { color: var(--ink-blue); text-decoration: none; font-weight: 600; }
+.aside-card a:hover { text-decoration: underline; }
+.mobile-quick { display: none; }
+@media (max-width: 900px) {
+  .page-layout { display: block; padding: 0; }
+  .page-main .container { max-width: 100% !important; margin: 0 !important;
+    padding-left: 20px !important; padding-right: 20px !important; }
+  .page-aside { display: none; }
+  .mobile-quick { display: block; padding: 0 20px; margin: -6px 0 10px; }
+  .mq-tip { font-size: 14px; line-height: 1.8; color: var(--text-muted); margin: 0; }
+  .mq-link { font-size: 13.5px; color: var(--ink-blue); text-decoration: none; font-weight: 600; }
+  .mq-link:hover { text-decoration: underline; }
+}
